@@ -49,7 +49,7 @@ PBL6-TDA-SegUNet-Models/
 
 ![Kiến trúc Dual-Branch ResNet-34 + CoordConv TDA-FiLM](experiments/07_dual_branch_resnet34_4mri_film_v2/figures/fig_v2_dual_branch_tda_film_architecture.png)
 
-## Tiến độ Validation mới nhất của V2 (đến Epoch 40/60)
+## Tiến độ Validation mới nhất của V2 (đến Epoch 50/60)
 
 | Tiêu chí Validation (74 ca, 4.585 lát) | Epoch | WT Global | TC Global | ET Global | ET/ca |
 |---|---:|---:|---:|---:|---:|
@@ -83,6 +83,7 @@ PBL6-TDA-SegUNet-Models/
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 14 | 8 | 22.44M | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21 | 8 | 22.44M | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23 | 8 | 22.44M | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
+| V2 Dual-Branch TDA-FiLM 4-MRI (Latest) Ep 44 | 8 | 22.44M | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
 
 > Chi tiết tổng hợp nằm tại [`comparison/comparison_155slices_summary.json`](comparison/comparison_155slices_summary.json) và từng file CSV theo bệnh nhân nằm trong thư mục `eval/` của từng phiên bản.
 

@@ -8,7 +8,7 @@
   - **Multi-Scale Zero-Init Residual FiLM (`58.240` params):** Điều chế `Bottleneck (256)`, `Decoder-128`, `Decoder-64` trên nhánh giải mã **GroupNorm** (`762.868` params).
 - **Hàm mất mát:** `0,30 CCE + 0,50 Region Soft Dice + 0,20 Region BCE` với trọng số vùng `0,20 WT + 0,45 TC + 0,35 ET`.
 - **Tối ưu & suy luận:** `AdamW` phân tầng (`1e-4 / 3e-4`), Warmup 3 ep + CosineAnnealingLR (60 ep), tăng cường không gian + cường độ chỉ trên 4 MRI (giữ 100% TDA), tích hợp `8× Dihedral TTA`.
-- **Tiến độ `history.json` hiện có:** **Epoch 40/60**.
+- **Tiến độ `history.json` hiện có:** **Epoch 50/60**.
 
 ## Liên kết Google Drive (Trọng số `.pt`)
 - Thư mục Drive: [outputs/resnet34_film_v2](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5)
@@ -25,3 +25,4 @@
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 14 | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21 | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23 | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
+| V2 Dual-Branch TDA-FiLM 4-MRI (Latest) Ep 44 | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
