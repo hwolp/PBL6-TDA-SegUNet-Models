@@ -1,0 +1,2373 @@
+{
+  "evaluation_mode": "Full 3D Volume (155 axial slices x 36 test patients = 5,580 slices)",
+  "models": {
+    "resnet34_bat2_60_best_et_global_ep53": {
+      "label": "TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Global Ep 53)",
+      "arch": "resnet34",
+      "in_channels": 6,
+      "params": 22216692,
+      "checkpoint": "best_et_global.pt",
+      "checkpoint_epoch": 53,
+      "inference_sec_155": 235.3,
+      "ms_per_slice_cpu": 42.17,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9083803296567178,
+          "wt_dice_std": 0.061677003099248055,
+          "wt_dice_median": 0.9260726564819803,
+          "wt_iou_mean": 0.8371801357970776,
+          "wt_precision_mean": 0.9156860826186024,
+          "wt_recall_mean": 0.9087788779640888,
+          "tc_dice_mean": 0.8814841314757346,
+          "tc_dice_std": 0.08762788276735813,
+          "tc_dice_median": 0.9215305409034502,
+          "tc_iou_mean": 0.7981344375374768,
+          "tc_precision_mean": 0.8753850137064582,
+          "tc_recall_mean": 0.8991230568146253,
+          "et_dice_mean": 0.7952704305432071,
+          "et_dice_std": 0.2239253175763686,
+          "et_dice_median": 0.8744107311750255,
+          "et_iou_mean": 0.6996728915831256,
+          "et_precision_mean": 0.7722954306890147,
+          "et_recall_mean": 0.8493905717394987
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.909308384999993,
+          "wt_dice_std": 0.06335923422716054,
+          "wt_dice_median": 0.9290296510293781,
+          "wt_iou_mean": 0.8390059902214546,
+          "wt_precision_mean": 0.9178373049588324,
+          "wt_recall_mean": 0.908857246957818,
+          "tc_dice_mean": 0.8915313268924764,
+          "tc_dice_std": 0.07898142218442186,
+          "tc_dice_median": 0.9254373583359556,
+          "tc_iou_mean": 0.8126288751568134,
+          "tc_precision_mean": 0.8847573448849196,
+          "tc_recall_mean": 0.9069943262638949,
+          "et_dice_mean": 0.8420510441045722,
+          "et_dice_std": 0.11223252135497247,
+          "et_dice_median": 0.877625037660103,
+          "et_iou_mean": 0.7408301204997803,
+          "et_precision_mean": 0.8177245736707215,
+          "et_recall_mean": 0.8993547230182927
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9183732832974405,
+            "iou": 0.8490667520650632,
+            "precision": 0.9374388028268237,
+            "recall": 0.9000678105894452
+          },
+          "tc": {
+            "dice": 0.890186829658818,
+            "iou": 0.8021051231399192,
+            "precision": 0.8717002637495526,
+            "recall": 0.9094744917529728
+          },
+          "et": {
+            "dice": 0.8447988948971302,
+            "iou": 0.7313002828385465,
+            "precision": 0.7715426844480856,
+            "recall": 0.9334255086668098
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 205,
+        "mean_wt_fp_pixels": 5858.638888888889,
+        "mean_fp_on_empty_tumor_slices": 913.1666666666666
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.91578663604106,
+          "wt_dice_std": 0.05521629311390444,
+          "wt_dice_median": 0.9322977741729979,
+          "wt_iou_mean": 0.8488719839712066,
+          "wt_precision_mean": 0.9292387506227775,
+          "wt_recall_mean": 0.9088827590061496,
+          "tc_dice_mean": 0.8842101450755893,
+          "tc_dice_std": 0.08721495334497534,
+          "tc_dice_median": 0.9243900143491884,
+          "tc_iou_mean": 0.802425966982705,
+          "tc_precision_mean": 0.8802272181703099,
+          "tc_recall_mean": 0.8991538793214724,
+          "et_dice_mean": 0.8257038074370766,
+          "et_dice_std": 0.1802114599310485,
+          "et_dice_median": 0.8812514570606454,
+          "et_iou_mean": 0.7313750851297125,
+          "et_precision_mean": 0.8044060620739638,
+          "et_recall_mean": 0.8775669949351456
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9158969139975746,
+          "wt_dice_std": 0.056406396934241654,
+          "wt_dice_median": 0.9322977741729979,
+          "wt_iou_mean": 0.8492289131062783,
+          "wt_precision_mean": 0.9297545509007772,
+          "wt_recall_mean": 0.9089672386494118,
+          "tc_dice_mean": 0.8943798119944383,
+          "tc_dice_std": 0.07821376675775248,
+          "tc_dice_median": 0.9277054223432121,
+          "tc_iou_mean": 0.8171288536549434,
+          "tc_precision_mean": 0.8898346814526054,
+          "tc_recall_mean": 0.90702696185938,
+          "et_dice_mean": 0.8448628549333753,
+          "et_dice_std": 0.11173828599386665,
+          "et_dice_median": 0.8812514570606454,
+          "et_iou_mean": 0.7449853842549896,
+          "et_precision_mean": 0.8223123010194912,
+          "et_recall_mean": 0.8997768181666247
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9224572191977536,
+            "iou": 0.8560747987295415,
+            "precision": 0.9468211523303175,
+            "recall": 0.8993157126583763
+          },
+          "tc": {
+            "dice": 0.892838707995516,
+            "iou": 0.8064215344622977,
+            "precision": 0.8770326340889153,
+            "recall": 0.9092249590213363
+          },
+          "et": {
+            "dice": 0.8449471219524395,
+            "iou": 0.7315224592840224,
+            "precision": 0.7721514503286436,
+            "recall": 0.9328973399988679
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 149,
+        "mean_wt_fp_pixels": 4703.861111111111,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "resnet34_bat2_60_best_et_case_ep44": {
+      "label": "TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Case Ep 44)",
+      "arch": "resnet34",
+      "in_channels": 6,
+      "params": 22216692,
+      "checkpoint": "best_et_case.pt",
+      "checkpoint_epoch": 44,
+      "inference_sec_155": 395.05,
+      "ms_per_slice_cpu": 70.8,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9010069477252718,
+          "wt_dice_std": 0.06797291526648436,
+          "wt_dice_median": 0.9226126521266014,
+          "wt_iou_mean": 0.8258863827910929,
+          "wt_precision_mean": 0.9093835821574721,
+          "wt_recall_mean": 0.9013086673975972,
+          "tc_dice_mean": 0.8686387134180648,
+          "tc_dice_std": 0.10453879503648006,
+          "tc_dice_median": 0.9208426036123831,
+          "tc_iou_mean": 0.7813230187129631,
+          "tc_precision_mean": 0.8833477918281406,
+          "tc_recall_mean": 0.8730404682863071,
+          "et_dice_mean": 0.8310674227062864,
+          "et_dice_std": 0.17667632290114946,
+          "et_dice_median": 0.880585885414753,
+          "et_iou_mean": 0.7379267068729978,
+          "et_precision_mean": 0.8368287559128036,
+          "et_recall_mean": 0.8536991876136766
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9017099143827876,
+          "wt_dice_std": 0.06993621067954951,
+          "wt_dice_median": 0.9267576554557662,
+          "wt_iou_mean": 0.8273929957171802,
+          "wt_precision_mean": 0.9103160437533953,
+          "wt_recall_mean": 0.9021604539527431,
+          "tc_dice_mean": 0.8769290166477292,
+          "tc_dice_std": 0.10150999622062416,
+          "tc_dice_median": 0.9230270898366246,
+          "tc_iou_mean": 0.793627333434269,
+          "tc_precision_mean": 0.8898990442830194,
+          "tc_recall_mean": 0.8803845683979725,
+          "et_dice_mean": 0.8505419769831268,
+          "et_dice_std": 0.10450492954084972,
+          "et_dice_median": 0.880585885414753,
+          "et_iou_mean": 0.7519223955125858,
+          "et_precision_mean": 0.8566422121429685,
+          "et_recall_mean": 0.8745050221791868
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9154356029008761,
+            "iou": 0.8440583199571964,
+            "precision": 0.9329509772641453,
+            "recall": 0.8985657818253381
+          },
+          "tc": {
+            "dice": 0.8772847055522872,
+            "iou": 0.7813955237724288,
+            "precision": 0.8660514120545534,
+            "recall": 0.8888132358496791
+          },
+          "et": {
+            "dice": 0.8504528539904399,
+            "iou": 0.7398155499255767,
+            "precision": 0.7962531482525043,
+            "recall": 0.9125700706077113
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 15,
+        "mean_wt_fp_pixels": 6298.583333333333,
+        "mean_fp_on_empty_tumor_slices": 1177.361111111111
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9117343015063705,
+          "wt_dice_std": 0.058040617872058345,
+          "wt_dice_median": 0.9295698255618668,
+          "wt_iou_mean": 0.8424329142000968,
+          "wt_precision_mean": 0.9290339836799109,
+          "wt_recall_mean": 0.9013611765154749,
+          "tc_dice_mean": 0.8713913745874512,
+          "tc_dice_std": 0.10248538627283492,
+          "tc_dice_median": 0.9210499623303869,
+          "tc_iou_mean": 0.7851771117468966,
+          "tc_precision_mean": 0.8880449716122298,
+          "tc_recall_mean": 0.8730233887177208,
+          "et_dice_mean": 0.8601401879653122,
+          "et_dice_std": 0.10676516230272061,
+          "et_dice_median": 0.884034690146849,
+          "et_iou_mean": 0.7676025316505544,
+          "et_precision_mean": 0.8662163980804773,
+          "et_recall_mean": 0.8819395288312626
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9113912269397328,
+          "wt_dice_std": 0.05937957994199476,
+          "wt_dice_median": 0.9295698255618668,
+          "wt_iou_mean": 0.8420551978337826,
+          "wt_precision_mean": 0.9277684224428596,
+          "wt_recall_mean": 0.9022160518422604,
+          "tc_dice_mean": 0.8797768157058973,
+          "tc_dice_std": 0.09910595415952046,
+          "tc_dice_median": 0.9224589335715754,
+          "tc_iou_mean": 0.7976236330169515,
+          "tc_precision_mean": 0.8947776634366122,
+          "tc_recall_mean": 0.8803664841488812,
+          "et_dice_mean": 0.851913140198566,
+          "et_dice_std": 0.10408842323486142,
+          "et_dice_median": 0.8828572192310489,
+          "et_iou_mean": 0.753932092335881,
+          "et_precision_mean": 0.8583467744381525,
+          "et_recall_mean": 0.8749947952331014
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9204889397204709,
+            "iou": 0.8526906055803809,
+            "precision": 0.944705951797106,
+            "recall": 0.8974824752225105
+          },
+          "tc": {
+            "dice": 0.8800685988217002,
+            "iou": 0.7858236655350179,
+            "precision": 0.8724055048127983,
+            "recall": 0.8878675090206156
+          },
+          "et": {
+            "dice": 0.8491953316439874,
+            "iou": 0.7379143958957947,
+            "precision": 0.7947272521584665,
+            "recall": 0.9116789056815813
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 0,
+        "et_absent_fp_pixels_total": 0,
+        "mean_wt_fp_pixels": 4891.916666666667,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "tda_6ch_cce_dice_ep136": {
+      "label": "TDA-SegUNet UNet gốc (6 kênh, CCE+Dice, Best Ep 136 / 220 Ep)",
+      "arch": "unet",
+      "in_channels": 6,
+      "params": 1943060,
+      "checkpoint": "best.pt",
+      "checkpoint_epoch": 136,
+      "inference_sec_155": 130.0,
+      "ms_per_slice_cpu": 23.3,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9059295165968972,
+          "wt_dice_std": 0.0629698349106664,
+          "wt_dice_median": 0.926653654907809,
+          "wt_iou_mean": 0.8332886382770117,
+          "wt_precision_mean": 0.9079768775279222,
+          "wt_recall_mean": 0.9108219689558081,
+          "tc_dice_mean": 0.8637672385299038,
+          "tc_dice_std": 0.11156357647483232,
+          "tc_dice_median": 0.9261126844634878,
+          "tc_iou_mean": 0.7751629318356562,
+          "tc_precision_mean": 0.8600884736958618,
+          "tc_recall_mean": 0.8862553435097369,
+          "et_dice_mean": 0.7910250929708291,
+          "et_dice_std": 0.23520325851198984,
+          "et_dice_median": 0.8735959056670755,
+          "et_iou_mean": 0.6972174464799671,
+          "et_precision_mean": 0.7680001251520714,
+          "et_recall_mean": 0.8389589636013008
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9063001500117847,
+          "wt_dice_std": 0.06466153020855207,
+          "wt_dice_median": 0.9278343069373134,
+          "wt_iou_mean": 0.8341815088084281,
+          "wt_precision_mean": 0.9078076268185457,
+          "wt_recall_mean": 0.9120828276797656,
+          "tc_dice_mean": 0.8785638357666758,
+          "tc_dice_std": 0.09327899572813406,
+          "tc_dice_median": 0.9270631059575257,
+          "tc_iou_mean": 0.7944900236882876,
+          "tc_precision_mean": 0.8663859549451679,
+          "tc_recall_mean": 0.9079596755449759,
+          "et_dice_mean": 0.8375559807926427,
+          "et_dice_std": 0.13608870250835828,
+          "et_dice_median": 0.8816114991919946,
+          "et_iou_mean": 0.7382302374493768,
+          "et_precision_mean": 0.8131766031021933,
+          "et_recall_mean": 0.8883094908719656
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9181564121900369,
+            "iou": 0.8486960800393636,
+            "precision": 0.9287583045769615,
+            "recall": 0.9077938318849892
+          },
+          "tc": {
+            "dice": 0.8725818338144077,
+            "iou": 0.7739646743201101,
+            "precision": 0.8410047722984721,
+            "recall": 0.9066226380480645
+          },
+          "et": {
+            "dice": 0.8471924208919044,
+            "iou": 0.7348949089555434,
+            "precision": 0.7861436846766051,
+            "recall": 0.9185210472137172
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 478,
+        "mean_wt_fp_pixels": 6791.694444444444,
+        "mean_fp_on_empty_tumor_slices": 963.2222222222222
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.914974660713063,
+          "wt_dice_std": 0.05131946747028348,
+          "wt_dice_median": 0.9312794089761949,
+          "wt_iou_mean": 0.8470004567504014,
+          "wt_precision_mean": 0.9243277927014064,
+          "wt_recall_mean": 0.9107725493757981,
+          "tc_dice_mean": 0.8715450474999753,
+          "tc_dice_std": 0.10956372351447712,
+          "tc_dice_median": 0.9274707473083721,
+          "tc_iou_mean": 0.7868541838052849,
+          "tc_precision_mean": 0.8750500264618313,
+          "tc_recall_mean": 0.8863060031744499,
+          "et_dice_mean": 0.8039716368013411,
+          "et_dice_std": 0.22266731050308758,
+          "et_dice_median": 0.8842251211564172,
+          "et_iou_mean": 0.711194590151217,
+          "et_precision_mean": 0.7946453341856808,
+          "et_recall_mean": 0.8388465078580628
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9149171020398199,
+          "wt_dice_std": 0.05215860853299133,
+          "wt_dice_median": 0.9312794089761949,
+          "wt_iou_mean": 0.8470108077801534,
+          "wt_precision_mean": 0.9231602942895887,
+          "wt_recall_mean": 0.9120305010656371,
+          "tc_dice_mean": 0.8867096862921475,
+          "tc_dice_std": 0.08964282542737056,
+          "tc_dice_median": 0.9279943129683126,
+          "tc_iou_mean": 0.8067810763494293,
+          "tc_precision_mean": 0.8819731513139943,
+          "tc_recall_mean": 0.9080133151899661,
+          "et_dice_mean": 0.8512640860249493,
+          "et_dice_std": 0.10539122349325784,
+          "et_dice_median": 0.8863339531618417,
+          "et_iou_mean": 0.753029566042465,
+          "et_precision_mean": 0.8413891773730738,
+          "et_recall_mean": 0.8881904200850076
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9222927841457461,
+            "iou": 0.8557916014459297,
+            "precision": 0.9384124443901118,
+            "recall": 0.9067175654034152
+          },
+          "tc": {
+            "dice": 0.8765212680206668,
+            "iou": 0.7801850120263698,
+            "precision": 0.8492051581682258,
+            "recall": 0.905653121394693
+          },
+          "et": {
+            "dice": 0.8482845132192548,
+            "iou": 0.736539990089362,
+            "precision": 0.7889453322598802,
+            "recall": 0.9172758562133192
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 306,
+        "mean_wt_fp_pixels": 5541.694444444444,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "tda_6ch_cce_ep49": {
+      "label": "TDA-SegUNet UNet gốc (6 kênh, CCE thuần, Best Ep 49 / 50 Ep)",
+      "arch": "unet",
+      "in_channels": 6,
+      "params": 1943060,
+      "checkpoint": "best.pt",
+      "checkpoint_epoch": 49,
+      "inference_sec_155": 98.45,
+      "ms_per_slice_cpu": 17.64,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9033372659025317,
+          "wt_dice_std": 0.06489764860125101,
+          "wt_dice_median": 0.9210054617133965,
+          "wt_iou_mean": 0.8292713180370446,
+          "wt_precision_mean": 0.9121828756751622,
+          "wt_recall_mean": 0.9028016009454534,
+          "tc_dice_mean": 0.8649377167001137,
+          "tc_dice_std": 0.10996262080462105,
+          "tc_dice_median": 0.9148073461264862,
+          "tc_iou_mean": 0.7764763248070552,
+          "tc_precision_mean": 0.8866215816709055,
+          "tc_recall_mean": 0.8596429886195716,
+          "et_dice_mean": 0.7833479401194086,
+          "et_dice_std": 0.23255536742460645,
+          "et_dice_median": 0.8679084100078867,
+          "et_iou_mean": 0.685988638872015,
+          "et_precision_mean": 0.7866129554901531,
+          "et_recall_mean": 0.8185848300119096
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9060308196761283,
+          "wt_dice_std": 0.06582087534728398,
+          "wt_dice_median": 0.925588745508034,
+          "wt_iou_mean": 0.8338979080679387,
+          "wt_precision_mean": 0.9146911696555678,
+          "wt_recall_mean": 0.9055236520934079,
+          "tc_dice_mean": 0.8814018847408357,
+          "tc_dice_std": 0.08588208096563096,
+          "tc_dice_median": 0.9200243618320285,
+          "tc_iou_mean": 0.7975393502921105,
+          "tc_precision_mean": 0.8929893065130895,
+          "tc_recall_mean": 0.8825372345505366,
+          "et_dice_mean": 0.8294272307146678,
+          "et_dice_std": 0.13409740205053786,
+          "et_dice_median": 0.8699383537869662,
+          "et_iou_mean": 0.7263409117468393,
+          "et_precision_mean": 0.8328843058131032,
+          "et_recall_mean": 0.8667368788361395
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9169708202387546,
+            "iou": 0.8466723125972485,
+            "precision": 0.9333496944965727,
+            "recall": 0.9011568811229957
+          },
+          "tc": {
+            "dice": 0.8807531448644248,
+            "iou": 0.7869158986895152,
+            "precision": 0.8759758088347099,
+            "recall": 0.8855828752457213
+          },
+          "et": {
+            "dice": 0.8384169233480047,
+            "iou": 0.7217881701277491,
+            "precision": 0.784742973253772,
+            "recall": 0.8999721892344659
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 1167,
+        "mean_wt_fp_pixels": 6276.5,
+        "mean_fp_on_empty_tumor_slices": 1238.9166666666667
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9141183359373889,
+          "wt_dice_std": 0.049823201968186404,
+          "wt_dice_median": 0.9291869887755646,
+          "wt_iou_mean": 0.8453731135656086,
+          "wt_precision_mean": 0.9314632359516022,
+          "wt_recall_mean": 0.9027276788047293,
+          "tc_dice_mean": 0.869532786872274,
+          "tc_dice_std": 0.10564906455871186,
+          "tc_dice_median": 0.9148073461264862,
+          "tc_iou_mean": 0.7826451234835141,
+          "tc_precision_mean": 0.8969923083583446,
+          "tc_recall_mean": 0.8596349820090954,
+          "et_dice_mean": 0.8150972229812408,
+          "et_dice_std": 0.1925151938096797,
+          "et_dice_median": 0.8720770420638545,
+          "et_iou_mean": 0.7194272880751875,
+          "et_precision_mean": 0.8227130792413708,
+          "et_recall_mean": 0.8465812966091453
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9147035906841985,
+          "wt_dice_std": 0.049979696732478984,
+          "wt_dice_median": 0.9291869887755646,
+          "wt_iou_mean": 0.8463758575945333,
+          "wt_precision_mean": 0.9298363159964207,
+          "wt_recall_mean": 0.9054453815914647,
+          "tc_dice_mean": 0.8858071818517044,
+          "tc_dice_std": 0.08111666351826868,
+          "tc_dice_median": 0.9201952031824348,
+          "tc_iou_mean": 0.8036568569053655,
+          "tc_precision_mean": 0.9024977114247817,
+          "tc_recall_mean": 0.8825287569629735,
+          "et_dice_mean": 0.8336323537448431,
+          "et_dice_std": 0.1333621451834632,
+          "et_dice_median": 0.8720770420638545,
+          "et_iou_mean": 0.7323347756090222,
+          "et_precision_mean": 0.8416962015496868,
+          "et_recall_mean": 0.8669684317038007
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9224740366957612,
+            "iou": 0.8561037674368328,
+            "precision": 0.9460392735216779,
+            "recall": 0.9000542573852236
+          },
+          "tc": {
+            "dice": 0.8842148518781211,
+            "iou": 0.79245977898743,
+            "precision": 0.8838158173936767,
+            "recall": 0.8846142468459134
+          },
+          "et": {
+            "dice": 0.8396327666853285,
+            "iou": 0.7235922754272005,
+            "precision": 0.7879191023640539,
+            "recall": 0.8986115310434709
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 199,
+        "mean_wt_fp_pixels": 4780.888888888889,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "baseline_2ch_cce_dice_ep50": {
+      "label": "Baseline SegUNet (2 kênh MRI, CCE+Dice, Best Ep 50 / 50 Ep)",
+      "arch": "unet",
+      "in_channels": 2,
+      "params": 1942484,
+      "checkpoint": "best.pt",
+      "checkpoint_epoch": 50,
+      "inference_sec_155": 112.33,
+      "ms_per_slice_cpu": 20.13,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.8957106872899856,
+          "wt_dice_std": 0.07105937154542401,
+          "wt_dice_median": 0.917777902235424,
+          "wt_iou_mean": 0.8175183400914877,
+          "wt_precision_mean": 0.9044837867714308,
+          "wt_recall_mean": 0.8974244376624545,
+          "tc_dice_mean": 0.8526576532111754,
+          "tc_dice_std": 0.14319699693748678,
+          "tc_dice_median": 0.9122431744872519,
+          "tc_iou_mean": 0.7633545045758853,
+          "tc_precision_mean": 0.8957198609959482,
+          "tc_recall_mean": 0.8313844789821755,
+          "et_dice_mean": 0.7934797811240152,
+          "et_dice_std": 0.22127027369136262,
+          "et_dice_median": 0.8635627776808431,
+          "et_iou_mean": 0.6955783263225623,
+          "et_precision_mean": 0.8149484156936777,
+          "et_recall_mean": 0.8003515935372253
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.8967057519823386,
+          "wt_dice_std": 0.07301544719746547,
+          "wt_dice_median": 0.9209791719492229,
+          "wt_iou_mean": 0.8194940511586646,
+          "wt_precision_mean": 0.9044556992337396,
+          "wt_recall_mean": 0.8995620943118625,
+          "tc_dice_mean": 0.8791198868410092,
+          "tc_dice_std": 0.07678418888712366,
+          "tc_dice_median": 0.9145782277608352,
+          "tc_iou_mean": 0.7920318078712156,
+          "tc_precision_mean": 0.9088549171097084,
+          "tc_recall_mean": 0.8631633373527139,
+          "et_dice_mean": 0.8401550623666044,
+          "et_dice_std": 0.10735477585839352,
+          "et_dice_median": 0.8719743878412609,
+          "et_iou_mean": 0.7364946984591836,
+          "et_precision_mean": 0.8628865577933059,
+          "et_recall_mean": 0.8474310990394152
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9109760510869659,
+            "iou": 0.8365069032652774,
+            "precision": 0.9344919481789059,
+            "recall": 0.8886146276640434
+          },
+          "tc": {
+            "dice": 0.8769816059633628,
+            "iou": 0.7809147299992953,
+            "precision": 0.8948370100434444,
+            "recall": 0.8598248281672942
+          },
+          "et": {
+            "dice": 0.8503231241532933,
+            "iou": 0.7396192286872367,
+            "precision": 0.8173783205074736,
+            "recall": 0.886035173369149
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 304,
+        "mean_wt_fp_pixels": 6075.638888888889,
+        "mean_fp_on_empty_tumor_slices": 1429.5833333333333
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9081942736580204,
+          "wt_dice_std": 0.05818800150774117,
+          "wt_dice_median": 0.9272607432874251,
+          "wt_iou_mean": 0.836502429963637,
+          "wt_precision_mean": 0.9265629895774491,
+          "wt_recall_mean": 0.8974089192668444,
+          "tc_dice_mean": 0.8577187359318205,
+          "tc_dice_std": 0.14285520322463366,
+          "tc_dice_median": 0.9115972763777835,
+          "tc_iou_mean": 0.771024347947191,
+          "tc_precision_mean": 0.9068058543887378,
+          "tc_recall_mean": 0.8314093486828014,
+          "et_dice_mean": 0.8259158051858648,
+          "et_dice_std": 0.17750617380071104,
+          "et_dice_median": 0.8745730605511111,
+          "et_iou_mean": 0.7302528287025455,
+          "et_precision_mean": 0.8521709104019948,
+          "et_recall_mean": 0.8285881764554243
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9080802990521538,
+          "wt_dice_std": 0.05906058350365224,
+          "wt_dice_median": 0.9272607432874251,
+          "wt_iou_mean": 0.836431700072758,
+          "wt_precision_mean": 0.9241819289091735,
+          "wt_recall_mean": 0.8995456630694517,
+          "tc_dice_mean": 0.8844719361858216,
+          "tc_dice_std": 0.07421576817230545,
+          "tc_dice_median": 0.9145782277608352,
+          "tc_iou_mean": 0.8001487219145037,
+          "tc_precision_mean": 0.9205299168841466,
+          "tc_recall_mean": 0.863189669976906,
+          "et_dice_mean": 0.8450873231379745,
+          "et_dice_std": 0.10700561232066756,
+          "et_dice_median": 0.8745730605511111,
+          "et_iou_mean": 0.7437971127438718,
+          "et_precision_mean": 0.8728868463079945,
+          "et_recall_mean": 0.8479168927175081
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9173428134093852,
+            "iou": 0.8473068158335331,
+            "precision": 0.9487914125701252,
+            "recall": 0.8879121167568819
+          },
+          "tc": {
+            "dice": 0.878914181978942,
+            "iou": 0.7839847475105897,
+            "precision": 0.9008229253267334,
+            "recall": 0.8580458126670151
+          },
+          "et": {
+            "dice": 0.8505139898257019,
+            "iou": 0.7399080826540354,
+            "precision": 0.818742271412658,
+            "recall": 0.8848510954367044
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 264,
+        "mean_wt_fp_pixels": 4462.861111111111,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "resnet34_8ch_4mri_best_et_global_ep32": {
+      "label": "TDA-SegUNet + ResNet34 8ch 4-MRI (50 Ep, Best ET Global) Ep 32",
+      "arch": "resnet34",
+      "in_channels": 8,
+      "params": 22217844,
+      "checkpoint": "best_et_global.pt",
+      "checkpoint_epoch": 32,
+      "inference_sec_155": 371.43,
+      "ms_per_slice_cpu": 66.56,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9025257787131054,
+          "wt_dice_std": 0.07202095171964089,
+          "wt_dice_median": 0.920249474461424,
+          "wt_iou_mean": 0.8291546445220036,
+          "wt_precision_mean": 0.9215543409513267,
+          "wt_recall_mean": 0.8932191391869974,
+          "tc_dice_mean": 0.8557047918182376,
+          "tc_dice_std": 0.14327588431191898,
+          "tc_dice_median": 0.9202686743583313,
+          "tc_iou_mean": 0.7705888451521105,
+          "tc_precision_mean": 0.8593183805405948,
+          "tc_recall_mean": 0.8737826353198661,
+          "et_dice_mean": 0.7912727968981517,
+          "et_dice_std": 0.23547337985487862,
+          "et_dice_median": 0.874066892679332,
+          "et_iou_mean": 0.6989598673739494,
+          "et_precision_mean": 0.7776012502515651,
+          "et_recall_mean": 0.836704466612842
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9027532903447482,
+          "wt_dice_std": 0.07415522492691803,
+          "wt_dice_median": 0.9253622501924627,
+          "wt_iou_mean": 0.8299283488163756,
+          "wt_precision_mean": 0.9212201009237908,
+          "wt_recall_mean": 0.8944344637302327,
+          "tc_dice_mean": 0.8684270233487876,
+          "tc_dice_std": 0.13359603487522786,
+          "tc_dice_median": 0.9238575588532981,
+          "tc_iou_mean": 0.7875554758844142,
+          "tc_precision_mean": 0.8677259083255372,
+          "tc_recall_mean": 0.8906991737575154,
+          "et_dice_mean": 0.8378182555392194,
+          "et_dice_std": 0.13649113113646683,
+          "et_dice_median": 0.8797292119293671,
+          "et_iou_mean": 0.7400751536900642,
+          "et_precision_mean": 0.8233425002663629,
+          "et_recall_mean": 0.8859223764135973
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9149342207463593,
+            "iou": 0.8432062260554324,
+            "precision": 0.9322635242984533,
+            "recall": 0.8982374088323506
+          },
+          "tc": {
+            "dice": 0.8614039044875564,
+            "iou": 0.7565491466926801,
+            "precision": 0.8295244873568157,
+            "recall": 0.8958315658801409
+          },
+          "et": {
+            "dice": 0.8453975886278201,
+            "iou": 0.7321980105888682,
+            "precision": 0.7754157084393295,
+            "recall": 0.9292644382027655
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 169,
+        "mean_wt_fp_pixels": 6365.527777777777,
+        "mean_fp_on_empty_tumor_slices": 1519.638888888889
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9131067471704264,
+          "wt_dice_std": 0.06430586268458564,
+          "wt_dice_median": 0.9323210675287625,
+          "wt_iou_mean": 0.8457391229814094,
+          "wt_precision_mean": 0.9414915801833781,
+          "wt_recall_mean": 0.8931993207225492,
+          "tc_dice_mean": 0.8602615124016433,
+          "tc_dice_std": 0.14084605418065463,
+          "tc_dice_median": 0.9278232801154345,
+          "tc_iou_mean": 0.7770605667093127,
+          "tc_precision_mean": 0.8665189910539964,
+          "tc_recall_mean": 0.8736564487874541,
+          "et_dice_mean": 0.7957702779596066,
+          "et_dice_std": 0.23290256998715583,
+          "et_dice_median": 0.880615583020132,
+          "et_iou_mean": 0.7041044966925064,
+          "et_precision_mean": 0.7894182626388044,
+          "et_recall_mean": 0.8363097040717763
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9128591296484612,
+          "wt_dice_std": 0.065974271471805,
+          "wt_dice_median": 0.9323210675287625,
+          "wt_iou_mean": 0.8456004164239348,
+          "wt_precision_mean": 0.9399960283323493,
+          "wt_recall_mean": 0.894413479473758,
+          "tc_dice_mean": 0.8732432654791453,
+          "tc_dice_std": 0.13034497542339793,
+          "tc_dice_median": 0.933453070886357,
+          "tc_iou_mean": 0.7943967507665894,
+          "tc_precision_mean": 0.8753251257477646,
+          "tc_recall_mean": 0.8905655644879026,
+          "et_dice_mean": 0.8425802943101717,
+          "et_dice_std": 0.12997966492689791,
+          "et_dice_median": 0.8833448183648055,
+          "et_iou_mean": 0.7455224082626539,
+          "et_precision_mean": 0.8358546310293223,
+          "et_recall_mean": 0.8855043925465865
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9218230075808029,
+            "iou": 0.8549830074860256,
+            "precision": 0.9474341927742481,
+            "recall": 0.8975600283844573
+          },
+          "tc": {
+            "dice": 0.8700246011147013,
+            "iou": 0.7699500378264567,
+            "precision": 0.8445994056593061,
+            "recall": 0.8970280702898809
+          },
+          "et": {
+            "dice": 0.8452955989384374,
+            "iou": 0.7320450135647927,
+            "precision": 0.77562369349228,
+            "recall": 0.9287196457933823
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 151,
+        "mean_wt_fp_pixels": 4637.555555555556,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "resnet34_8ch_4mri_best_et_case_ep50": {
+      "label": "TDA-SegUNet + ResNet34 8ch 4-MRI (50 Ep, Best ET Case) Ep 50",
+      "arch": "resnet34",
+      "in_channels": 8,
+      "params": 22217844,
+      "checkpoint": "best_et_case.pt",
+      "checkpoint_epoch": 50,
+      "inference_sec_155": 441.85,
+      "ms_per_slice_cpu": 79.18,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9042784638453233,
+          "wt_dice_std": 0.06886585817947243,
+          "wt_dice_median": 0.9237107385803949,
+          "wt_iou_mean": 0.831483475042145,
+          "wt_precision_mean": 0.9323962992883451,
+          "wt_recall_mean": 0.885084054843438,
+          "tc_dice_mean": 0.8595476920667022,
+          "tc_dice_std": 0.1424340076736421,
+          "tc_dice_median": 0.9337941783358341,
+          "tc_iou_mean": 0.7758017668448004,
+          "tc_precision_mean": 0.8712522449380314,
+          "tc_recall_mean": 0.8682186774638718,
+          "et_dice_mean": 0.795345341461018,
+          "et_dice_std": 0.23326502612436392,
+          "et_dice_median": 0.8777898367921821,
+          "et_iou_mean": 0.703548869165013,
+          "et_precision_mean": 0.8056682992039086,
+          "et_recall_mean": 0.8142020143654749
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9046427096189061,
+          "wt_dice_std": 0.07080177650545126,
+          "wt_dice_median": 0.9283138332821317,
+          "wt_iou_mean": 0.8324305146837971,
+          "wt_precision_mean": 0.9320871968993222,
+          "wt_recall_mean": 0.8864554456568589,
+          "tc_dice_mean": 0.8766131799384649,
+          "tc_dice_std": 0.11655632566984316,
+          "tc_dice_median": 0.9357967799943723,
+          "tc_iou_mean": 0.7963097056662934,
+          "tc_precision_mean": 0.8800807203063846,
+          "tc_recall_mean": 0.8915372373753857,
+          "et_dice_mean": 0.8421303615469601,
+          "et_dice_std": 0.13083312463169902,
+          "et_dice_median": 0.879860084225103,
+          "et_iou_mean": 0.7449340967629551,
+          "et_precision_mean": 0.8530605520982562,
+          "et_recall_mean": 0.8620962505046205
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9183168494548297,
+            "iou": 0.8489702820941571,
+            "precision": 0.9457199008419501,
+            "recall": 0.8924571327996774
+          },
+          "tc": {
+            "dice": 0.8766983237379622,
+            "iou": 0.7804656062254915,
+            "precision": 0.8610775461797514,
+            "recall": 0.8928963246400015
+          },
+          "et": {
+            "dice": 0.8505126123206842,
+            "iou": 0.7399059976097454,
+            "precision": 0.798444286366975,
+            "recall": 0.9098456700219718
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 30,
+        "mean_wt_fp_pixels": 4996.027777777777,
+        "mean_fp_on_empty_tumor_slices": 1075.25
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9134536959172781,
+          "wt_dice_std": 0.0648853896298059,
+          "wt_dice_median": 0.9332716101056027,
+          "wt_iou_mean": 0.846307143151154,
+          "wt_precision_mean": 0.9499121505230933,
+          "wt_recall_mean": 0.8851667254664979,
+          "tc_dice_mean": 0.8613630165789841,
+          "tc_dice_std": 0.14103358677626798,
+          "tc_dice_median": 0.9354175736849037,
+          "tc_iou_mean": 0.7781509235789205,
+          "tc_precision_mean": 0.8741492810540021,
+          "tc_recall_mean": 0.8682565286305658,
+          "et_dice_mean": 0.7982514985960677,
+          "et_dice_std": 0.22966741292309836,
+          "et_dice_median": 0.8792107619224547,
+          "et_iou_mean": 0.7062778341119195,
+          "et_precision_mean": 0.818953405783467,
+          "et_recall_mean": 0.8142201079667304
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.913358341886151,
+          "wt_dice_std": 0.06682043898716154,
+          "wt_dice_median": 0.9361620885256772,
+          "wt_iou_mean": 0.846475308131379,
+          "wt_precision_mean": 0.9483857137498577,
+          "wt_recall_mean": 0.8865429792577459,
+          "tc_dice_mean": 0.8785352882455869,
+          "tc_dice_std": 0.11444012058407965,
+          "tc_dice_median": 0.9368222207783499,
+          "tc_iou_mean": 0.7987970480906557,
+          "tc_precision_mean": 0.88314817031153,
+          "tc_recall_mean": 0.891577315081297,
+          "et_dice_mean": 0.8452074691017186,
+          "et_dice_std": 0.12269362704641296,
+          "et_dice_median": 0.8812810093553756,
+          "et_iou_mean": 0.7478235890596794,
+          "et_precision_mean": 0.8671271355354356,
+          "et_recall_mean": 0.8621154084353616
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.923015767486445,
+            "iou": 0.8570374009396909,
+            "precision": 0.9569763554407849,
+            "recall": 0.8913829190353938
+          },
+          "tc": {
+            "dice": 0.8800061266726937,
+            "iou": 0.7857240540596433,
+            "precision": 0.8670235437273778,
+            "recall": 0.8933834154170798
+          },
+          "et": {
+            "dice": 0.8491354045966027,
+            "iou": 0.7378239003859238,
+            "precision": 0.796639637612248,
+            "recall": 0.9090378187631761
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 30,
+        "mean_wt_fp_pixels": 3732.0,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v1_6ch_fix_best_et_global_ep49": {
+      "label": "ResNet-34 6ch Fix-TDA (50 Ep, Best ET Global) Ep 49",
+      "arch": "v1_6ch",
+      "in_channels": 6,
+      "params": 22216692,
+      "checkpoint": "best_et_global.pt",
+      "checkpoint_epoch": 49,
+      "inference_sec_155": 412.51,
+      "ms_per_slice_cpu": 73.93,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.8983079387905547,
+          "wt_dice_std": 0.07166157115189416,
+          "wt_dice_median": 0.9169071592539397,
+          "wt_iou_mean": 0.8217757404273874,
+          "wt_precision_mean": 0.8906270575506637,
+          "wt_recall_mean": 0.9151601936720218,
+          "tc_dice_mean": 0.8659768268548302,
+          "tc_dice_std": 0.09684247296648552,
+          "tc_dice_median": 0.9156125283736225,
+          "tc_iou_mean": 0.7755909415794302,
+          "tc_precision_mean": 0.8669478605092151,
+          "tc_recall_mean": 0.8794592328419539,
+          "et_dice_mean": 0.7966962386860205,
+          "et_dice_std": 0.22266184765100053,
+          "et_dice_median": 0.8737329409866994,
+          "et_iou_mean": 0.7012009999498999,
+          "et_precision_mean": 0.7852498542818569,
+          "et_recall_mean": 0.8312091436952649
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.8997451574622453,
+          "wt_dice_std": 0.07350519937353389,
+          "wt_dice_median": 0.9186617554092635,
+          "wt_iou_mean": 0.8244611092959518,
+          "wt_precision_mean": 0.893000873381989,
+          "wt_recall_mean": 0.915992800899815,
+          "tc_dice_mean": 0.8728474016897898,
+          "tc_dice_std": 0.09450289246851859,
+          "tc_dice_median": 0.9194090990882533,
+          "tc_iou_mean": 0.7858420462419777,
+          "tc_precision_mean": 0.8757735471018436,
+          "tc_recall_mean": 0.882370116333252,
+          "et_dice_mean": 0.8435607233146097,
+          "et_dice_std": 0.10886704892046649,
+          "et_dice_median": 0.8793574064195118,
+          "et_iou_mean": 0.7424481175940116,
+          "et_precision_mean": 0.8314410221807896,
+          "et_recall_mean": 0.8801037992067511
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9150921316545982,
+            "iou": 0.8434745090845452,
+            "precision": 0.9187845341935529,
+            "recall": 0.9114292883077855
+          },
+          "tc": {
+            "dice": 0.8778293484443509,
+            "iou": 0.7822601199090609,
+            "precision": 0.863683061152311,
+            "recall": 0.8924467570587549
+          },
+          "et": {
+            "dice": 0.8549157273149244,
+            "iou": 0.7465963402940263,
+            "precision": 0.8011467208071292,
+            "recall": 0.9164214003181762
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 114,
+        "mean_wt_fp_pixels": 7857.916666666667,
+        "mean_fp_on_empty_tumor_slices": 1459.9444444444443
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9119906786096332,
+          "wt_dice_std": 0.058876935131882954,
+          "wt_dice_median": 0.9273784895969736,
+          "wt_iou_mean": 0.8428550291450647,
+          "wt_precision_mean": 0.9146030833244662,
+          "wt_recall_mean": 0.915229255581708,
+          "tc_dice_mean": 0.8693970825914806,
+          "tc_dice_std": 0.0943978605101356,
+          "tc_dice_median": 0.9161237621651517,
+          "tc_iou_mean": 0.7804036176934284,
+          "tc_precision_mean": 0.8733229553051683,
+          "tc_recall_mean": 0.8794556558151628,
+          "et_dice_mean": 0.8271441921425964,
+          "et_dice_std": 0.17671596884349597,
+          "et_dice_median": 0.8798010789871997,
+          "et_iou_mean": 0.7322968581905326,
+          "et_precision_mean": 0.8195344732953709,
+          "et_recall_mean": 0.8596714266362957
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9122989294037795,
+          "wt_dice_std": 0.05975935977082014,
+          "wt_dice_median": 0.9273784895969736,
+          "wt_iou_mean": 0.8434918147624093,
+          "wt_precision_mean": 0.9147227397629117,
+          "wt_recall_mean": 0.9160659252747768,
+          "tc_dice_mean": 0.8758886407197698,
+          "tc_dice_std": 0.09262786948668565,
+          "tc_dice_median": 0.9195458962738025,
+          "tc_iou_mean": 0.7902388528459552,
+          "tc_precision_mean": 0.8817523314465627,
+          "tc_recall_mean": 0.8823663288931203,
+          "et_dice_mean": 0.8463879681509843,
+          "et_dice_std": 0.10536531738224235,
+          "et_dice_median": 0.8798010789871997,
+          "et_iou_mean": 0.7459613792605639,
+          "et_precision_mean": 0.8383306187833339,
+          "et_recall_mean": 0.8808285693796073
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9217992918691463,
+            "iou": 0.8549422059526917,
+            "precision": 0.9332339460618736,
+            "recall": 0.9106414571165317
+          },
+          "tc": {
+            "dice": 0.8817687885980404,
+            "iou": 0.7885388814112431,
+            "precision": 0.8719045249643874,
+            "recall": 0.8918588043256478
+          },
+          "et": {
+            "dice": 0.8547286020463265,
+            "iou": 0.7463109648713157,
+            "precision": 0.8014285869653222,
+            "recall": 0.9156232785649496
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 41,
+        "mean_wt_fp_pixels": 6067.138888888889,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v1_6ch_fix_best_et_case_ep45": {
+      "label": "ResNet-34 6ch Fix-TDA (50 Ep, Best ET Case) Ep 45",
+      "arch": "v1_6ch",
+      "in_channels": 6,
+      "params": 22216692,
+      "checkpoint": "best_et_case.pt",
+      "checkpoint_epoch": 45,
+      "inference_sec_155": 386.2,
+      "ms_per_slice_cpu": 69.21,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9079894538025991,
+          "wt_dice_std": 0.0565362009647801,
+          "wt_dice_median": 0.9243312675459543,
+          "wt_iou_mean": 0.8358323492643377,
+          "wt_precision_mean": 0.9323180312073772,
+          "wt_recall_mean": 0.8897576978115995,
+          "tc_dice_mean": 0.8591461532098577,
+          "tc_dice_std": 0.13680337923458386,
+          "tc_dice_median": 0.9148555200146209,
+          "tc_iou_mean": 0.773267612842011,
+          "tc_precision_mean": 0.895233567202799,
+          "tc_recall_mean": 0.8447078847031347,
+          "et_dice_mean": 0.7903452679565803,
+          "et_dice_std": 0.2328735796115358,
+          "et_dice_median": 0.8689467818730151,
+          "et_iou_mean": 0.6960179530315171,
+          "et_precision_mean": 0.7914556852603822,
+          "et_recall_mean": 0.8216492216611239
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9085283550341886,
+          "wt_dice_std": 0.05798133114868077,
+          "wt_dice_median": 0.9259344189793035,
+          "wt_iou_mean": 0.8369512205777963,
+          "wt_precision_mean": 0.9326057910210718,
+          "wt_recall_mean": 0.8907009077741407,
+          "tc_dice_mean": 0.883425790501985,
+          "tc_dice_std": 0.0890979197950136,
+          "tc_dice_median": 0.9263284319773475,
+          "tc_iou_mean": 0.8013425032060753,
+          "tc_precision_mean": 0.9029743157910546,
+          "tc_recall_mean": 0.8729570948171352,
+          "et_dice_mean": 0.8368361660716733,
+          "et_dice_std": 0.13203243805042675,
+          "et_dice_median": 0.8727284274426353,
+          "et_iou_mean": 0.7369601855627829,
+          "et_precision_mean": 0.8380119020404048,
+          "et_recall_mean": 0.8699815288176606
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9165926795527147,
+            "iou": 0.846027770215083,
+            "precision": 0.9505235058388741,
+            "recall": 0.8850008159485038
+          },
+          "tc": {
+            "dice": 0.878855663260316,
+            "iou": 0.7838916314879227,
+            "precision": 0.9057308334211795,
+            "recall": 0.8535294318118372
+          },
+          "et": {
+            "dice": 0.8571759267855794,
+            "iou": 0.7500506393557157,
+            "precision": 0.8080423460713073,
+            "recall": 0.9126715601312246
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 85,
+        "mean_wt_fp_pixels": 4493.027777777777,
+        "mean_fp_on_empty_tumor_slices": 718.5833333333334
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9145970567562274,
+          "wt_dice_std": 0.04853559540089919,
+          "wt_dice_median": 0.9308495265610321,
+          "wt_iou_mean": 0.8459968280331122,
+          "wt_precision_mean": 0.9451457646992704,
+          "wt_recall_mean": 0.8898493149818325,
+          "tc_dice_mean": 0.8630788503490753,
+          "tc_dice_std": 0.13601146152434881,
+          "tc_dice_median": 0.9230747404063012,
+          "tc_iou_mean": 0.7791051014779663,
+          "tc_precision_mean": 0.9027681024966372,
+          "tc_recall_mean": 0.8452833559992187,
+          "et_dice_mean": 0.8222715101315683,
+          "et_dice_std": 0.19098046710226732,
+          "et_dice_median": 0.8770621600283909,
+          "et_iou_mean": 0.7295345388768903,
+          "et_precision_mean": 0.8260506510119418,
+          "et_recall_mean": 0.8506297760898864
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9146948260507728,
+          "wt_dice_std": 0.04930018536522553,
+          "wt_dice_median": 0.9308495265610321,
+          "wt_iou_mean": 0.8462578521872159,
+          "wt_precision_mean": 0.9444824228542309,
+          "wt_recall_mean": 0.8907979141896815,
+          "tc_dice_mean": 0.8875324633500574,
+          "tc_dice_std": 0.08681582518041046,
+          "tc_dice_median": 0.9261422036009703,
+          "tc_iou_mean": 0.807466924634801,
+          "tc_precision_mean": 0.9108185287518961,
+          "tc_recall_mean": 0.87356641736593,
+          "et_dice_mean": 0.8412286577863664,
+          "et_dice_std": 0.1298760841610241,
+          "et_dice_median": 0.8770621600283909,
+          "et_iou_mean": 0.7430365705755309,
+          "et_precision_mean": 0.8452301010714677,
+          "et_recall_mean": 0.8712550570363503
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.919818882026417,
+            "iou": 0.8515413449848068,
+            "precision": 0.9580220797677079,
+            "recall": 0.884545712965606
+          },
+          "tc": {
+            "dice": 0.8813350172913869,
+            "iou": 0.7878453611352155,
+            "precision": 0.911331254501368,
+            "recall": 0.8532504936023223
+          },
+          "et": {
+            "dice": 0.8576966467907,
+            "iou": 0.7508484015047335,
+            "precision": 0.8094081209853583,
+            "recall": 0.9121124139368763
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 17,
+        "mean_wt_fp_pixels": 3609.4166666666665,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_tc_et_ep11": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 11",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_tc_et.pt",
+      "checkpoint_epoch": 11,
+      "inference_sec_155": 403.82,
+      "ms_per_slice_cpu": 72.37,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.8965090371485476,
+          "wt_dice_std": 0.07278147420903851,
+          "wt_dice_median": 0.9212098831155577,
+          "wt_iou_mean": 0.8191810222240137,
+          "wt_precision_mean": 0.9081335925378357,
+          "wt_recall_mean": 0.8931693376042806,
+          "tc_dice_mean": 0.8619166595814396,
+          "tc_dice_std": 0.14257873352698403,
+          "tc_dice_median": 0.9323762238936087,
+          "tc_iou_mean": 0.7796661132059143,
+          "tc_precision_mean": 0.8818202043052201,
+          "tc_recall_mean": 0.8729453426742728,
+          "et_dice_mean": 0.7902269076499852,
+          "et_dice_std": 0.22791252160691328,
+          "et_dice_median": 0.8661256969444306,
+          "et_iou_mean": 0.694485717596894,
+          "et_precision_mean": 0.7734583071428023,
+          "et_recall_mean": 0.8450929162904264
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.896704830656553,
+          "wt_dice_std": 0.07493837710667865,
+          "wt_dice_median": 0.9239118447426063,
+          "wt_iou_mean": 0.8198963129604292,
+          "wt_precision_mean": 0.9086774255316544,
+          "wt_recall_mean": 0.8933518828550107,
+          "tc_dice_mean": 0.8704543319504665,
+          "tc_dice_std": 0.14114619836540265,
+          "tc_dice_median": 0.9327664500953696,
+          "tc_iou_mean": 0.7924073772620044,
+          "tc_precision_mean": 0.8834875754344074,
+          "tc_recall_mean": 0.8879521030139477,
+          "et_dice_mean": 0.836710843394102,
+          "et_dice_std": 0.12255626635286507,
+          "et_dice_median": 0.8694889092035056,
+          "et_iou_mean": 0.7353378186320054,
+          "et_precision_mean": 0.8189558546217905,
+          "et_recall_mean": 0.8948042643075103
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.913542444990012,
+            "iou": 0.8408450387936358,
+            "precision": 0.9320468187701805,
+            "recall": 0.8957585202538925
+          },
+          "tc": {
+            "dice": 0.8784819493630741,
+            "iou": 0.7832972004901498,
+            "precision": 0.8713114929493078,
+            "recall": 0.8857714035862441
+          },
+          "et": {
+            "dice": 0.848880522772411,
+            "iou": 0.7374391099843912,
+            "precision": 0.782305357712401,
+            "recall": 0.9278409487820598
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 90,
+        "mean_wt_fp_pixels": 6369.75,
+        "mean_fp_on_empty_tumor_slices": 1842.5277777777778
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9128712280726666,
+          "wt_dice_std": 0.06028467724758223,
+          "wt_dice_median": 0.9325816654372214,
+          "wt_iou_mean": 0.8446823249187492,
+          "wt_precision_mean": 0.9402518338968806,
+          "wt_recall_mean": 0.8932433122068583,
+          "tc_dice_mean": 0.8655593716685269,
+          "tc_dice_std": 0.14009602541666916,
+          "tc_dice_median": 0.9323762238936087,
+          "tc_iou_mean": 0.7845525297030597,
+          "tc_precision_mean": 0.8887289829817973,
+          "tc_recall_mean": 0.8731925041661741,
+          "et_dice_mean": 0.7915867235074125,
+          "et_dice_std": 0.22754865360476553,
+          "et_dice_median": 0.8661256969444306,
+          "et_iou_mean": 0.696200511239174,
+          "et_precision_mean": 0.7750054082002152,
+          "et_recall_mean": 0.8457243834617194
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9122046144340539,
+          "wt_dice_std": 0.061709810816859174,
+          "wt_dice_median": 0.9325816654372214,
+          "wt_iou_mean": 0.8437754119449752,
+          "wt_precision_mean": 0.9390250101535229,
+          "wt_recall_mean": 0.8934302089047986,
+          "tc_dice_mean": 0.874311321219147,
+          "tc_dice_std": 0.1382360678625064,
+          "tc_dice_median": 0.9328532594408125,
+          "tc_iou_mean": 0.7975812300236876,
+          "tc_precision_mean": 0.8908027528566657,
+          "tc_recall_mean": 0.8882138034171372,
+          "et_dice_mean": 0.8381506484196133,
+          "et_dice_std": 0.12126927092478647,
+          "et_dice_median": 0.8694889092035056,
+          "et_iou_mean": 0.7371534824885372,
+          "et_precision_mean": 0.8205939616237573,
+          "et_recall_mean": 0.8954728766065265
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9217579504920248,
+            "iou": 0.8548710847556377,
+            "precision": 0.9506364313818344,
+            "recall": 0.8945822852470918
+          },
+          "tc": {
+            "dice": 0.8836046449970836,
+            "iou": 0.7914800442669124,
+            "precision": 0.8824275223902728,
+            "recall": 0.8847849122665961
+          },
+          "et": {
+            "dice": 0.8486372636013124,
+            "iou": 0.7370720249777573,
+            "precision": 0.782081129404753,
+            "recall": 0.927575128775422
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 90,
+        "mean_wt_fp_pixels": 4325.972222222223,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_et_global_ep9": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 9",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_et_global.pt",
+      "checkpoint_epoch": 9,
+      "inference_sec_155": 407.08,
+      "ms_per_slice_cpu": 72.95,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9027248982921571,
+          "wt_dice_std": 0.06631710401709004,
+          "wt_dice_median": 0.925701304270903,
+          "wt_iou_mean": 0.8284876893790173,
+          "wt_precision_mean": 0.9113815278207807,
+          "wt_recall_mean": 0.9018191380893347,
+          "tc_dice_mean": 0.8438668341417891,
+          "tc_dice_std": 0.17653409800759248,
+          "tc_dice_median": 0.9237811125602103,
+          "tc_iou_mean": 0.7612405930568406,
+          "tc_precision_mean": 0.870012242676514,
+          "tc_recall_mean": 0.8557075253832478,
+          "et_dice_mean": 0.821858660777389,
+          "et_dice_std": 0.1848410998833119,
+          "et_dice_median": 0.8771450927567465,
+          "et_iou_mean": 0.7271886466887398,
+          "et_precision_mean": 0.7981498625383581,
+          "et_recall_mean": 0.8697178646337405
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9030521290402561,
+          "wt_dice_std": 0.06820601054995278,
+          "wt_dice_median": 0.9273625744691245,
+          "wt_iou_mean": 0.8293540118298782,
+          "wt_precision_mean": 0.9108001098170074,
+          "wt_recall_mean": 0.9032908051484014,
+          "tc_dice_mean": 0.8657639410966795,
+          "tc_dice_std": 0.14074263080995844,
+          "tc_dice_median": 0.9276581554481558,
+          "tc_iou_mean": 0.7854267246408494,
+          "tc_precision_mean": 0.8795322878108444,
+          "tc_recall_mean": 0.8841117540939796,
+          "et_dice_mean": 0.840791523176059,
+          "et_dice_std": 0.12015705892391253,
+          "et_dice_median": 0.8771450927567465,
+          "et_iou_mean": 0.740552684729254,
+          "et_precision_mean": 0.8156880897464969,
+          "et_recall_mean": 0.891465974318078
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.915558996797601,
+            "iou": 0.8442681474546956,
+            "precision": 0.9300427639842341,
+            "recall": 0.9015194299695465
+          },
+          "tc": {
+            "dice": 0.8648032809606189,
+            "iou": 0.7618091793750312,
+            "precision": 0.8565509785303019,
+            "recall": 0.8732161412164283
+          },
+          "et": {
+            "dice": 0.8512959558209441,
+            "iou": 0.7410925034475173,
+            "precision": 0.7894438611590506,
+            "recall": 0.9236640617688965
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 7,
+        "mean_wt_fp_pixels": 6614.0,
+        "mean_fp_on_empty_tumor_slices": 1523.8333333333333
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9141099007721879,
+          "wt_dice_std": 0.0536071172819165,
+          "wt_dice_median": 0.92996778222928,
+          "wt_iou_mean": 0.845853594381673,
+          "wt_precision_mean": 0.9329832525607613,
+          "wt_recall_mean": 0.9018663021279207,
+          "tc_dice_mean": 0.8493366635982429,
+          "tc_dice_std": 0.1734366055260644,
+          "tc_dice_median": 0.9237811125602103,
+          "tc_iou_mean": 0.7683427534205295,
+          "tc_precision_mean": 0.8788162526995671,
+          "tc_recall_mean": 0.855701135373541,
+          "et_dice_mean": 0.8276504529531288,
+          "et_dice_std": 0.17812814967132753,
+          "et_dice_median": 0.8776585601385047,
+          "et_iou_mean": 0.7335520323214113,
+          "et_precision_mean": 0.8155586554110144,
+          "et_recall_mean": 0.8701831861176638
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.913975969372543,
+          "wt_dice_std": 0.054632817511346424,
+          "wt_dice_median": 0.92996778222928,
+          "wt_iou_mean": 0.8457680778003767,
+          "wt_precision_mean": 0.9313736657803536,
+          "wt_recall_mean": 0.9033407435421985,
+          "tc_dice_mean": 0.8715555252270425,
+          "tc_dice_std": 0.13563006233729097,
+          "tc_dice_median": 0.9268259452252778,
+          "tc_iou_mean": 0.7929466591435788,
+          "tc_precision_mean": 0.88885418077643,
+          "tc_recall_mean": 0.8841049882013488,
+          "et_dice_mean": 0.8469240090091952,
+          "et_dice_std": 0.10775922969711633,
+          "et_dice_median": 0.8776585601385047,
+          "et_iou_mean": 0.7472903871638473,
+          "et_precision_mean": 0.8341209292587211,
+          "et_recall_mean": 0.8919586676539968
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9222771252473883,
+            "iou": 0.8557646375085937,
+            "precision": 0.9452655615771044,
+            "recall": 0.9003802789467923
+          },
+          "tc": {
+            "dice": 0.8729064001990152,
+            "iou": 0.7744755185843905,
+            "precision": 0.8741590572312711,
+            "recall": 0.8716573281076846
+          },
+          "et": {
+            "dice": 0.8518033998051067,
+            "iou": 0.7418619769998647,
+            "precision": 0.7906480153517458,
+            "recall": 0.9232124342316894
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 7,
+        "mean_wt_fp_pixels": 4855.166666666667,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_et_case_ep10": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Case) Ep 10",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_et_case.pt",
+      "checkpoint_epoch": 10,
+      "inference_sec_155": 381.65,
+      "ms_per_slice_cpu": 68.4,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.900626690820225,
+          "wt_dice_std": 0.07542768624327724,
+          "wt_dice_median": 0.9273717877618145,
+          "wt_iou_mean": 0.8264811547524529,
+          "wt_precision_mean": 0.93202306225788,
+          "wt_recall_mean": 0.8786833715293476,
+          "tc_dice_mean": 0.8577036896116285,
+          "tc_dice_std": 0.1450613893517332,
+          "tc_dice_median": 0.9313445956639815,
+          "tc_iou_mean": 0.7738075142728754,
+          "tc_precision_mean": 0.9043059540611161,
+          "tc_recall_mean": 0.8449233225302828,
+          "et_dice_mean": 0.8214371578486656,
+          "et_dice_std": 0.1860700533356977,
+          "et_dice_median": 0.8808982277601525,
+          "et_iou_mean": 0.7271222740030667,
+          "et_precision_mean": 0.8318519920168206,
+          "et_recall_mean": 0.8423685940612096
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9014355791220087,
+          "wt_dice_std": 0.07759983572811335,
+          "wt_dice_median": 0.9303470990908485,
+          "wt_iou_mean": 0.8282299908499249,
+          "wt_precision_mean": 0.933565609729582,
+          "wt_recall_mean": 0.8790653022399787,
+          "tc_dice_mean": 0.8662385976814816,
+          "tc_dice_std": 0.1444787638697971,
+          "tc_dice_median": 0.9347369532931097,
+          "tc_iou_mean": 0.7866801922939132,
+          "tc_precision_mean": 0.9067189672422463,
+          "tc_recall_mean": 0.8588910106912484,
+          "et_dice_mean": 0.8403452259574106,
+          "et_dice_std": 0.12222347415684859,
+          "et_dice_median": 0.8808982277601525,
+          "et_iou_mean": 0.740482407767953,
+          "et_precision_mean": 0.8513726974295744,
+          "et_recall_mean": 0.8625079231236337
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9138972607543693,
+            "iou": 0.8414464191381475,
+            "precision": 0.9446808096701277,
+            "recall": 0.8850566365093239
+          },
+          "tc": {
+            "dice": 0.8769846109630077,
+            "iou": 0.7809194954265402,
+            "precision": 0.8915242403220756,
+            "recall": 0.8629116171888539
+          },
+          "et": {
+            "dice": 0.852074813253117,
+            "iou": 0.7422738198364831,
+            "precision": 0.8070798984779951,
+            "recall": 0.9023828949293462
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 3,
+        "mean_wt_fp_pixels": 5055.0,
+        "mean_fp_on_empty_tumor_slices": 1093.0833333333333
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9085177968963508,
+          "wt_dice_std": 0.06622626742024487,
+          "wt_dice_median": 0.9315687958365129,
+          "wt_iou_mean": 0.8382191881031944,
+          "wt_precision_mean": 0.949164072192056,
+          "wt_recall_mean": 0.8787636829375711,
+          "tc_dice_mean": 0.8608895984827217,
+          "tc_dice_std": 0.14197458487674336,
+          "tc_dice_median": 0.9315770665970595,
+          "tc_iou_mean": 0.7777329152986668,
+          "tc_precision_mean": 0.9094241949951376,
+          "tc_recall_mean": 0.8449918258359075,
+          "et_dice_mean": 0.8232337529953242,
+          "et_dice_std": 0.184574637067584,
+          "et_dice_median": 0.8811834560067022,
+          "et_iou_mean": 0.7291935272666004,
+          "et_precision_mean": 0.8334762417391933,
+          "et_recall_mean": 0.84313311683527
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9080332945539622,
+          "wt_dice_std": 0.06782933434028734,
+          "wt_dice_median": 0.9315687958365129,
+          "wt_iou_mean": 0.8376725037535588,
+          "wt_precision_mean": 0.9481490392789278,
+          "wt_recall_mean": 0.879150337848686,
+          "tc_dice_mean": 0.8695685900775328,
+          "tc_dice_std": 0.14103850284176878,
+          "tc_dice_median": 0.9341300727716833,
+          "tc_iou_mean": 0.7907872087114735,
+          "tc_precision_mean": 0.9120192590080328,
+          "tc_recall_mean": 0.8589635436030862,
+          "et_dice_mean": 0.8422475031715196,
+          "et_dice_std": 0.11948386386495163,
+          "et_dice_median": 0.8811834560067022,
+          "et_iou_mean": 0.7426754994587534,
+          "et_precision_mean": 0.8530924912532633,
+          "et_recall_mean": 0.86331741782558
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9185564267080679,
+            "iou": 0.8493798931292984,
+            "precision": 0.9559570567029065,
+            "recall": 0.8839721178485918
+          },
+          "tc": {
+            "dice": 0.882530265535117,
+            "iou": 0.7897576447184315,
+            "precision": 0.9042552090835945,
+            "recall": 0.86182472433742
+          },
+          "et": {
+            "dice": 0.8520761837941533,
+            "iou": 0.7422758999900027,
+            "precision": 0.8073494595222444,
+            "recall": 0.9020492238959691
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 3,
+        "mean_wt_fp_pixels": 3792.6944444444443,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_tc_et_ep12": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 12",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_tc_et.pt",
+      "checkpoint_epoch": 12,
+      "inference_sec_155": 241.54,
+      "ms_per_slice_cpu": 43.29,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9056138662434532,
+          "wt_dice_std": 0.06798472243527007,
+          "wt_dice_median": 0.9299690114746226,
+          "wt_iou_mean": 0.8335711245648252,
+          "wt_precision_mean": 0.9267006381255692,
+          "wt_recall_mean": 0.8937308572157046,
+          "tc_dice_mean": 0.8655949340567646,
+          "tc_dice_std": 0.13225504665216906,
+          "tc_dice_median": 0.9302474065366049,
+          "tc_iou_mean": 0.782957924773929,
+          "tc_precision_mean": 0.886945583320233,
+          "tc_recall_mean": 0.871211204327504,
+          "et_dice_mean": 0.7932308344140815,
+          "et_dice_std": 0.23036547510557473,
+          "et_dice_median": 0.8772854295095596,
+          "et_iou_mean": 0.6996571183241,
+          "et_precision_mean": 0.7879554333693305,
+          "et_recall_mean": 0.8327062061341891
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.906009391543527,
+          "wt_dice_std": 0.0699558580023484,
+          "wt_dice_median": 0.9311874365811952,
+          "wt_iou_mean": 0.8345764697444676,
+          "wt_precision_mean": 0.9273534464729892,
+          "wt_recall_mean": 0.8942542934331359,
+          "tc_dice_mean": 0.8700536189381968,
+          "tc_dice_std": 0.13484310572820635,
+          "tc_dice_median": 0.9370531877934543,
+          "tc_iou_mean": 0.7906249635653465,
+          "tc_precision_mean": 0.8897863817563874,
+          "tc_recall_mean": 0.8777813895769168,
+          "et_dice_mean": 0.8398914717325568,
+          "et_dice_std": 0.1261232199732909,
+          "et_dice_median": 0.8819823895333996,
+          "et_iou_mean": 0.7408134194019883,
+          "et_precision_mean": 0.8343057529792911,
+          "et_recall_mean": 0.8816889241420826
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9186778937903485,
+            "iou": 0.849587637684188,
+            "precision": 0.9448861660733504,
+            "recall": 0.8938842594847249
+          },
+          "tc": {
+            "dice": 0.8777025896425095,
+            "iou": 0.7820588210774994,
+            "precision": 0.8711978123401617,
+            "recall": 0.8843052331841784
+          },
+          "et": {
+            "dice": 0.852275736916965,
+            "iou": 0.7425788269279666,
+            "precision": 0.7967277266365665,
+            "recall": 0.9161498828916342
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 22,
+        "mean_wt_fp_pixels": 5085.361111111111,
+        "mean_fp_on_empty_tumor_slices": 941.7222222222222
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.913781625699888,
+          "wt_dice_std": 0.06339437224778793,
+          "wt_dice_median": 0.9345415213794364,
+          "wt_iou_mean": 0.8466370030011927,
+          "wt_precision_mean": 0.9433418311221209,
+          "wt_recall_mean": 0.8937643643974352,
+          "tc_dice_mean": 0.8685574586957832,
+          "tc_dice_std": 0.1305340586523147,
+          "tc_dice_median": 0.9302474065366049,
+          "tc_iou_mean": 0.7870641176012174,
+          "tc_precision_mean": 0.892476349910909,
+          "tc_recall_mean": 0.871312454483515,
+          "et_dice_mean": 0.794111593901001,
+          "et_dice_std": 0.2302119265384344,
+          "et_dice_median": 0.8776957857895769,
+          "et_iou_mean": 0.7008020225219324,
+          "et_precision_mean": 0.7889846085159439,
+          "et_recall_mean": 0.8329407985066603
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9134816692652976,
+          "wt_dice_std": 0.06487471607303447,
+          "wt_dice_median": 0.9345415213794364,
+          "wt_iou_mean": 0.8463630437729718,
+          "wt_precision_mean": 0.942598301665354,
+          "wt_recall_mean": 0.8942897716255567,
+          "tc_dice_mean": 0.8731904097324517,
+          "tc_dice_std": 0.13294214530455917,
+          "tc_dice_median": 0.936284384855621,
+          "tc_iou_mean": 0.7949726971471813,
+          "tc_precision_mean": 0.8956424875582798,
+          "tc_recall_mean": 0.8778885956244578,
+          "et_dice_mean": 0.8408240406010599,
+          "et_dice_std": 0.1254684979266301,
+          "et_dice_median": 0.8834897628866772,
+          "et_iou_mean": 0.7420256709055755,
+          "et_precision_mean": 0.835395467840411,
+          "et_recall_mean": 0.8819373160658757
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9228008791582716,
+            "iou": 0.8566669442110115,
+            "precision": 0.9545981931485032,
+            "recall": 0.8930535931125634
+          },
+          "tc": {
+            "dice": 0.8815163151640973,
+            "iou": 0.7881351575489707,
+            "precision": 0.8792800801755651,
+            "recall": 0.8837639537944233
+          },
+          "et": {
+            "dice": 0.8516357862049798,
+            "iou": 0.7416077373140735,
+            "precision": 0.7957822842022181,
+            "recall": 0.9159214880654073
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 22,
+        "mean_wt_fp_pixels": 3955.5,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_et_global_ep14": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 14",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_et_global.pt",
+      "checkpoint_epoch": 14,
+      "inference_sec_155": 429.06,
+      "ms_per_slice_cpu": 76.89,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9012063727382758,
+          "wt_dice_std": 0.06124541986798202,
+          "wt_dice_median": 0.9225046727589692,
+          "wt_iou_mean": 0.8252495973716253,
+          "wt_precision_mean": 0.9085412630311542,
+          "wt_recall_mean": 0.9028920760013802,
+          "tc_dice_mean": 0.8547151311133674,
+          "tc_dice_std": 0.17756877650119954,
+          "tc_dice_median": 0.9339850114353587,
+          "tc_iou_mean": 0.7765111847931814,
+          "tc_precision_mean": 0.9020115883453879,
+          "tc_recall_mean": 0.852060554589342,
+          "et_dice_mean": 0.7946508227243382,
+          "et_dice_std": 0.2303579850099681,
+          "et_dice_median": 0.8785195264653527,
+          "et_iou_mean": 0.7016139226258729,
+          "et_precision_mean": 0.7880767877620696,
+          "et_recall_mean": 0.8359360562062916
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9017448178008375,
+          "wt_dice_std": 0.06288066700749449,
+          "wt_dice_median": 0.9251460231516584,
+          "wt_iou_mean": 0.8264054076915857,
+          "wt_precision_mean": 0.9092433152747751,
+          "wt_recall_mean": 0.9036773195900698,
+          "tc_dice_mean": 0.8779512704086166,
+          "tc_dice_std": 0.127840639718343,
+          "tc_dice_median": 0.9359262321885338,
+          "tc_iou_mean": 0.8006737461733263,
+          "tc_precision_mean": 0.9000867047526634,
+          "tc_recall_mean": 0.8797147911611818,
+          "et_dice_mean": 0.8413949887669463,
+          "et_dice_std": 0.12553372164425197,
+          "et_dice_median": 0.8810301467754876,
+          "et_iou_mean": 0.7428853298391593,
+          "et_precision_mean": 0.8344342458657208,
+          "et_recall_mean": 0.8851087653948971
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9144148566031208,
+            "iou": 0.8423244018814099,
+            "precision": 0.9314340675603902,
+            "recall": 0.8980064370220187
+          },
+          "tc": {
+            "dice": 0.882264071600077,
+            "iou": 0.7893314057311087,
+            "precision": 0.8946830075275415,
+            "recall": 0.8701851855880235
+          },
+          "et": {
+            "dice": 0.8561162519035882,
+            "iou": 0.7484294215459304,
+            "precision": 0.7986400736674308,
+            "recall": 0.9225068175916932
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 29,
+        "mean_wt_fp_pixels": 6447.555555555556,
+        "mean_fp_on_empty_tumor_slices": 1286.8055555555557
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9131167698567327,
+          "wt_dice_std": 0.05423275212767202,
+          "wt_dice_median": 0.9287549981454899,
+          "wt_iou_mean": 0.8442665666247346,
+          "wt_precision_mean": 0.9309240632830146,
+          "wt_recall_mean": 0.9030091275098686,
+          "tc_dice_mean": 0.8575512190421142,
+          "tc_dice_std": 0.1764360530858798,
+          "tc_dice_median": 0.933897357527546,
+          "tc_iou_mean": 0.7804222856704357,
+          "tc_precision_mean": 0.9077300536241348,
+          "tc_recall_mean": 0.8523525904159963,
+          "et_dice_mean": 0.796023081251819,
+          "et_dice_std": 0.23009127087642955,
+          "et_dice_median": 0.8788945774066468,
+          "et_iou_mean": 0.7034266461119221,
+          "et_precision_mean": 0.7897956703298701,
+          "et_recall_mean": 0.8366979529621674
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9123603262453126,
+          "wt_dice_std": 0.05561469557334207,
+          "wt_dice_median": 0.9287549981454899,
+          "wt_iou_mean": 0.8431894050937049,
+          "wt_precision_mean": 0.9288870621788029,
+          "wt_recall_mean": 0.9038012564814105,
+          "tc_dice_mean": 0.8809541870390545,
+          "tc_dice_std": 0.12559315194141835,
+          "tc_dice_median": 0.9356960820781272,
+          "tc_iou_mean": 0.8048149118080661,
+          "tc_precision_mean": 0.9061415503419248,
+          "tc_recall_mean": 0.8800240055658746,
+          "et_dice_mean": 0.8428479683842789,
+          "et_dice_std": 0.12445236146308772,
+          "et_dice_median": 0.882920258962332,
+          "et_iou_mean": 0.7448046841185058,
+          "et_precision_mean": 0.8362542391728036,
+          "et_recall_mean": 0.8859154796070007
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9198639719742853,
+            "iou": 0.85161863701151,
+            "precision": 0.9443354162654685,
+            "recall": 0.8966287938783113
+          },
+          "tc": {
+            "dice": 0.8852375250365063,
+            "iou": 0.7941041656120477,
+            "precision": 0.9025103774826556,
+            "recall": 0.8686134155156864
+          },
+          "et": {
+            "dice": 0.8547449034113341,
+            "iou": 0.7463358215626676,
+            "precision": 0.7965776837404793,
+            "recall": 0.9220762008109642
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 2,
+        "et_absent_fp_pixels_total": 29,
+        "mean_wt_fp_pixels": 4921.944444444444,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_tc_et_ep21": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_tc_et.pt",
+      "checkpoint_epoch": 21,
+      "inference_sec_155": 341.66,
+      "ms_per_slice_cpu": 61.23,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9088481471170695,
+          "wt_dice_std": 0.06331973934917359,
+          "wt_dice_median": 0.9335482763209053,
+          "wt_iou_mean": 0.8383464753714437,
+          "wt_precision_mean": 0.9280965820456899,
+          "wt_recall_mean": 0.8973216261063128,
+          "tc_dice_mean": 0.861820709401798,
+          "tc_dice_std": 0.13598979256198732,
+          "tc_dice_median": 0.9261791046163942,
+          "tc_iou_mean": 0.7779649796425193,
+          "tc_precision_mean": 0.8735930502670417,
+          "tc_recall_mean": 0.8802392219308444,
+          "et_dice_mean": 0.8296719863986519,
+          "et_dice_std": 0.17940167347332903,
+          "et_dice_median": 0.8817830827926323,
+          "et_iou_mean": 0.7371629669020082,
+          "et_precision_mean": 0.8166271436655363,
+          "et_recall_mean": 0.8731734518150561
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9088536984128514,
+          "wt_dice_std": 0.06509051144433443,
+          "wt_dice_median": 0.9343685425190602,
+          "wt_iou_mean": 0.8386513639106404,
+          "wt_precision_mean": 0.9288507435504899,
+          "wt_recall_mean": 0.8970061718991149,
+          "tc_dice_mean": 0.8672041940495171,
+          "tc_dice_std": 0.1380738334506445,
+          "tc_dice_median": 0.9285270950058553,
+          "tc_iou_mean": 0.7868669959834849,
+          "tc_precision_mean": 0.8770277659934702,
+          "tc_recall_mean": 0.888695779502874,
+          "et_dice_mean": 0.8490644561868079,
+          "et_dice_std": 0.10958877268743225,
+          "et_dice_median": 0.8817830827926323,
+          "et_iou_mean": 0.7511137296609498,
+          "et_precision_mean": 0.8352522697635091,
+          "et_recall_mean": 0.8951248313335887
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9171571404376595,
+            "iou": 0.8469900617051238,
+            "precision": 0.940971728108825,
+            "recall": 0.8945182215683243
+          },
+          "tc": {
+            "dice": 0.8749545932443278,
+            "iou": 0.777706026788253,
+            "precision": 0.8581027709318823,
+            "recall": 0.8924815622908514
+          },
+          "et": {
+            "dice": 0.8541595463369152,
+            "iou": 0.7454436990824435,
+            "precision": 0.7966018000264575,
+            "recall": 0.920682642259974
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 44,
+        "mean_wt_fp_pixels": 5473.083333333333,
+        "mean_fp_on_empty_tumor_slices": 1175.8333333333333
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9163269647782687,
+          "wt_dice_std": 0.052697726806697605,
+          "wt_dice_median": 0.936097872621527,
+          "wt_iou_mean": 0.8494925464210549,
+          "wt_precision_mean": 0.9418377543847635,
+          "wt_recall_mean": 0.8973812825368471,
+          "tc_dice_mean": 0.8672932443765807,
+          "tc_dice_std": 0.13117894082890819,
+          "tc_dice_median": 0.9260674023999285,
+          "tc_iou_mean": 0.7850949253264393,
+          "tc_precision_mean": 0.8827356764596008,
+          "tc_recall_mean": 0.8803638259516858,
+          "et_dice_mean": 0.8315739750005654,
+          "et_dice_std": 0.17891378593940457,
+          "et_dice_median": 0.8817830827926323,
+          "et_iou_mean": 0.7397622219773561,
+          "et_precision_mean": 0.8192094416611194,
+          "et_recall_mean": 0.8732163398783175
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9161078522825912,
+          "wt_dice_std": 0.05385938516933647,
+          "wt_dice_median": 0.936097872621527,
+          "wt_iou_mean": 0.8492812430641945,
+          "wt_precision_mean": 0.942056803104943,
+          "wt_recall_mean": 0.8970693375314451,
+          "tc_dice_mean": 0.8729852059631202,
+          "tc_dice_std": 0.13280595070073375,
+          "tc_dice_median": 0.9297087513597786,
+          "tc_iou_mean": 0.7943981550170751,
+          "tc_precision_mean": 0.8866737300744448,
+          "tc_recall_mean": 0.8888277131720004,
+          "et_dice_mean": 0.8510783264711869,
+          "et_dice_std": 0.1083677976155939,
+          "et_dice_median": 0.8817830827926323,
+          "et_iou_mean": 0.7538658820936712,
+          "et_precision_mean": 0.8379864676411852,
+          "et_recall_mean": 0.8951702422241009
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9221584447975832,
+            "iou": 0.8555603004417505,
+            "precision": 0.9528212273619449,
+            "recall": 0.8934076531249897
+          },
+          "tc": {
+            "dice": 0.8840560253163129,
+            "iou": 0.7922046674134312,
+            "precision": 0.8766656274752272,
+            "recall": 0.891572086418901
+          },
+          "et": {
+            "dice": 0.8550026971916495,
+            "iou": 0.7467290054697706,
+            "precision": 0.7984691615970174,
+            "recall": 0.9201516450533809
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 44,
+        "mean_wt_fp_pixels": 4119.611111111111,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    },
+    "v2_4mri_film_best_et_global_ep23": {
+      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23",
+      "arch": "v2_film",
+      "in_channels": 8,
+      "params": 22437620,
+      "checkpoint": "best_et_global.pt",
+      "checkpoint_epoch": 23,
+      "inference_sec_155": 232.68,
+      "ms_per_slice_cpu": 41.7,
+      "test_155slices": {
+        "total_patients": 36,
+        "total_slices": 5580,
+        "all_patients": {
+          "wt_dice_mean": 0.9056334147921993,
+          "wt_dice_std": 0.05778452858208694,
+          "wt_dice_median": 0.9278874292294275,
+          "wt_iou_mean": 0.8321531338029039,
+          "wt_precision_mean": 0.9270567891796185,
+          "wt_recall_mean": 0.8918546218516047,
+          "tc_dice_mean": 0.867472023684908,
+          "tc_dice_std": 0.12704974001957178,
+          "tc_dice_median": 0.9295551679757115,
+          "tc_iou_mean": 0.7847583828895773,
+          "tc_precision_mean": 0.8961584499538578,
+          "tc_recall_mean": 0.8619487471386185,
+          "et_dice_mean": 0.8235717621327278,
+          "et_dice_std": 0.18327378437588268,
+          "et_dice_median": 0.8771026815665928,
+          "et_iou_mean": 0.729519799599697,
+          "et_precision_mean": 0.8097593317716089,
+          "et_recall_mean": 0.8671006181096347
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9064204977126278,
+          "wt_dice_std": 0.05940533443243524,
+          "wt_dice_median": 0.9297145277564265,
+          "wt_iou_mean": 0.8337216040875695,
+          "wt_precision_mean": 0.9282563597663195,
+          "wt_recall_mean": 0.8925544280012182,
+          "tc_dice_mean": 0.8782304829211846,
+          "tc_dice_std": 0.12079239780550909,
+          "tc_dice_median": 0.9352184520644513,
+          "tc_iou_mean": 0.7999799361699202,
+          "tc_precision_mean": 0.8994234906392075,
+          "tc_recall_mean": 0.8786353514520898,
+          "et_dice_mean": 0.8426053951993588,
+          "et_dice_std": 0.1172810582370068,
+          "et_dice_median": 0.8771026815665928,
+          "et_iou_mean": 0.7430209642820322,
+          "et_precision_mean": 0.8279804689346447,
+          "et_recall_mean": 0.8886947721160837
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9165596357933148,
+            "iou": 0.8459714683645153,
+            "precision": 0.9451120890637451,
+            "recall": 0.8896817686915575
+          },
+          "tc": {
+            "dice": 0.8888022561988623,
+            "iou": 0.799859665983919,
+            "precision": 0.8991887100616129,
+            "recall": 0.8786530085135048
+          },
+          "et": {
+            "dice": 0.8542954490292375,
+            "iou": 0.7456507424234178,
+            "precision": 0.7966872450038428,
+            "recall": 0.9208843032612406
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 4,
+        "mean_wt_fp_pixels": 5039.5,
+        "mean_fp_on_empty_tumor_slices": 1058.138888888889
+      },
+      "test_70slices": {
+        "total_patients": 36,
+        "total_slices": 2180,
+        "all_patients": {
+          "wt_dice_mean": 0.9143904988640625,
+          "wt_dice_std": 0.05360305675064053,
+          "wt_dice_median": 0.9341893591099288,
+          "wt_iou_mean": 0.8463403704618757,
+          "wt_precision_mean": 0.9442355931137247,
+          "wt_recall_mean": 0.8919433680820961,
+          "tc_dice_mean": 0.870247099635648,
+          "tc_dice_std": 0.12550569110229443,
+          "tc_dice_median": 0.9295551679757115,
+          "tc_iou_mean": 0.7886616447791669,
+          "tc_precision_mean": 0.9017285940591565,
+          "tc_recall_mean": 0.8620343628813282,
+          "et_dice_mean": 0.8247774183762203,
+          "et_dice_std": 0.18283327658008924,
+          "et_dice_median": 0.8790115951948125,
+          "et_iou_mean": 0.7310991645895514,
+          "et_precision_mean": 0.8135599862507569,
+          "et_recall_mean": 0.8670510298780525
+        },
+        "patients_with_et_present (34 cases)": {
+          "wt_dice_mean": 0.9140960138804762,
+          "wt_dice_std": 0.05489570632150438,
+          "wt_dice_median": 0.9341893591099288,
+          "wt_iou_mean": 0.8460272971309388,
+          "wt_precision_mean": 0.9431589176160213,
+          "wt_recall_mean": 0.8926483945982091,
+          "tc_dice_mean": 0.8811517316431855,
+          "tc_dice_std": 0.11883297317342617,
+          "tc_dice_median": 0.9365154889137342,
+          "tc_iou_mean": 0.8040952508572137,
+          "tc_precision_mean": 0.9052653946713098,
+          "tc_recall_mean": 0.8787260034149589,
+          "et_dice_mean": 0.8438819723983508,
+          "et_dice_std": 0.11633416437561303,
+          "et_dice_median": 0.8790115951948125,
+          "et_iou_mean": 0.744693233094819,
+          "et_precision_mean": 0.8320046913243309,
+          "et_recall_mean": 0.8886422669297026
+        },
+        "micro_pooled_3d": {
+          "wt": {
+            "dice": 0.9210297922043343,
+            "iou": 0.8536192987997292,
+            "precision": 0.9561750519451501,
+            "recall": 0.8883765408843864
+          },
+          "tc": {
+            "dice": 0.8928446275658828,
+            "iou": 0.8064311927628863,
+            "precision": 0.9088467700179219,
+            "recall": 0.8773962373205074
+          },
+          "et": {
+            "dice": 0.8532510656215544,
+            "iou": 0.7440609186910025,
+            "precision": 0.7952110021708533,
+            "recall": 0.9204305261602904
+          }
+        },
+        "et_absent_cases": 2,
+        "et_absent_with_fp": 1,
+        "et_absent_fp_pixels_total": 4,
+        "mean_wt_fp_pixels": 3791.8611111111113,
+        "mean_fp_on_empty_tumor_slices": 0.0
+      }
+    }
+  }
+}

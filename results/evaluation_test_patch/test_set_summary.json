@@ -1,0 +1,14 @@
+{
+  "checkpoint_epoch": 136,
+  "total_test_patients": 36,
+  "total_test_slices": 2180,
+  "wt_dice_mean": 0.914974660713063,
+  "wt_dice_std": 0.05131946747028348,
+  "tc_dice_mean": 0.8715450474999753,
+  "tc_dice_std": 0.10956372351447712,
+  "et_dice_mean": 0.8039716368013411,
+  "et_dice_std": 0.22266731050308758,
+  "wt_iou_mean": 0.8470004567504014,
+  "tc_iou_mean": 0.7868541838052849,
+  "et_iou_mean": 0.711194590151217
+}

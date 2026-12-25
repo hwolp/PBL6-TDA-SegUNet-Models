@@ -1,0 +1,10 @@
+nibabel>=5.2
+gudhi>=3.9
+scikit-image>=0.22
+scipy>=1.11
+pandas>=2.0
+h5py>=3.9
+tqdm>=4.66
+pyyaml>=6.0
+matplotlib>=3.8
+# Install PyTorch separately when a CUDA build is needed.

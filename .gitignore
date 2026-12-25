@@ -1,0 +1,24 @@
+# Heavy model weights & datasets (hosted on Google Drive — see DRIVE_LINKS.md)
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.rar
+*.zip
+*.tar.gz
+*.npz
+*.nii
+*.nii.gz
+
+# Secrets & credentials
+.env
+*.pem
+*.key
+*service_account*.json
+*credentials*.json
+
+# Python & Jupyter artifacts
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
