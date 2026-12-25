@@ -17,7 +17,7 @@
 *service_account*.json
 *credentials*.json
 
-# Python & Jupyter artifacts
+# Python & Jupyter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/

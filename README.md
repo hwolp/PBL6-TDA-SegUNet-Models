@@ -1,24 +1,53 @@
 # PBL6 — TDA-SegUNet: Phân đoạn U não Đa vùng trên ảnh MRI BraTS 2020
 
-Kho lưu trữ tổng hợp toàn bộ **notebook huấn luyện (đã làm sạch hoàn toàn khóa bí mật)**, **mã nguồn tiền xử lý & TDA**, **lịch sử huấn luyện (`history.json`)**, **kết quả đánh giá độc lập toàn khối 155 lát** qua tất cả các phiên bản mô hình, và **liên kết Google Drive** đến trọng số `.pt` cùng bộ dữ liệu đã tiền xử lý.
+Kho lưu trữ tổ chức theo **từng phiên bản thực nghiệm (`experiments/01` → `07`)**, gom gọn notebook huấn luyện *(đã gỡ sạch hoàn toàn khóa bí mật)*, lịch sử huấn luyện (`history.json`), kết quả kiểm thử độc lập 155 lát & 70 lát, biểu đồ so sánh và liên kết Google Drive tới trọng số `.pt` cùng bộ dữ liệu đã tiền xử lý.
 
 > **Nhóm thực hiện:** Nhóm 23.10 — Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng (PBL6).  
-> **Repository ứng dụng Web (FastAPI + React + AI Worker):** [hwolp/Brain-Tumor-Segmentation](https://github.com/hwolp/Brain-Tumor-Segmentation)  
-> **Trọng số mô hình (`.pt`) & Dataset (`.rar`):** Xem chi tiết tại [**DRIVE_LINKS.md**](DRIVE_LINKS.md).
+> **Repository hệ thống Web (FastAPI + React + AI Worker):** [hwolp/Brain-Tumor-Segmentation](https://github.com/hwolp/Brain-Tumor-Segmentation)  
+> **Trọng số mô hình (`.pt`) & Dataset (`.rar`):** Xem tại [**DRIVE_LINKS.md**](DRIVE_LINKS.md).
+
+---
+
+## Cấu trúc thư mục theo từng phiên bản
+
+```text
+PBL6-TDA-SegUNet-Models/
+├── README.md                                            # Tổng quan & bảng so sánh mọi phiên bản
+├── DRIVE_LINKS.md                                       # Link Google Drive tải trọng số .pt & dataset
+├── requirements.txt                                     # Thư viện Python tiền xử lý & TDA
+├── src/                                                 # Mã nguồn dùng chung (Z-score, CCA, GUDHI TDA, tạo tập 70 lát)
+│   ├── tda_seg_unet/                                    # preprocess.py, tda.py, dataset.py, model.py
+│   ├── create_demo2.py
+│   └── visualize_test_slice.py
+├── experiments/                                         # Mỗi phiên bản mô hình nằm gọn trong 1 thư mục con
+│   ├── 01_baseline_unet_2ch_cce_dice/                   # U-Net 2D nền (2 kênh MRI) — notebook sạch, history, eval CSV
+│   ├── 02_tda_segunet_6ch_cce/                          # TDA-SegUNet gốc 6ch (CCE thuần) — notebook sạch, history, eval CSV
+│   ├── 03_tda_segunet_6ch_cce_dice/                     # TDA-SegUNet gốc 6ch (CCE+Dice 220ep) — TDA_CCE_DICE_LOSS_no_key.ipynb
+│   ├── 04_resnet34_6ch_bat2_60ep/                       # ResNet-34 6ch (Batch=2, 60ep) — history, eval CSV
+│   ├── 05_resnet34_6ch_fix_tda_50ep/                    # ResNet-34 6ch Fix-TDA — notebook, history, eval CSV
+│   ├── 06_resnet34_8ch_4mri_concat_50ep/                # ResNet-34 8ch 4-MRI Concat — notebook, history, eval CSV
+│   └── 07_dual_branch_resnet34_4mri_film_v2/            # ⭐ Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2)
+└── comparison/                                          # Tổng hợp & biểu đồ so sánh chéo tất cả phiên bản
+    ├── comparison_155slices_summary.json
+    ├── benchmark_results.json
+    └── figures/
+```
+
+| # | Thư mục phiên bản | Kiến trúc & Đầu vào | Trọng số (Google Drive) |
+|---|---|---|---|
+| 01 | [`01_baseline_unet_2ch_cce_dice`](experiments/01_baseline_unet_2ch_cce_dice/) | U-Net 2D (`2` MRI, CCE+Dice, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
+| 02 | [`02_tda_segunet_6ch_cce`](experiments/02_tda_segunet_6ch_cce/) | TDA-SegUNet (`2` MRI + `4` PI, CCE, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
+| 03 | [`03_tda_segunet_6ch_cce_dice`](experiments/03_tda_segunet_6ch_cce_dice/) | TDA-SegUNet (`2` MRI + `4` PI, CCE+Dice, 220ep) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
+| 04 | [`04_resnet34_6ch_bat2_60ep`](experiments/04_resnet34_6ch_bat2_60ep/) | ResNet-34 (`6` kênh, Batch=2, 60ep, `22,22M`) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
+| 05 | [`05_resnet34_6ch_fix_tda_50ep`](experiments/05_resnet34_6ch_fix_tda_50ep/) | ResNet-34 (`6` kênh, Fix-TDA Aug, 50ep) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
+| 06 | [`06_resnet34_8ch_4mri_concat_50ep`](experiments/06_resnet34_8ch_4mri_concat_50ep/) | ResNet-34 (`4` MRI + `4` PI ghép sớm, 50ep) | [Drive](https://drive.google.com/drive/folders/1Rn3gozfbZDi7WzpBs5k1xtX_8fxxbZla) |
+| 07 | [`07_dual_branch_resnet34_4mri_film_v2`](experiments/07_dual_branch_resnet34_4mri_film_v2/) ⭐ | **Dual-Branch ResNet-34 (`4` MRI) + CoordConv TDA-FiLM (`22,44M`)** | [Drive](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5) |
 
 ---
 
 ## Kiến trúc chính mới nhất (V2): Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM
 
-![Kiến trúc Dual-Branch ResNet-34 + CoordConv TDA-FiLM](results/figures/fig_v2_dual_branch_tda_film_architecture.png)
-
-- **Nhánh 1 — Spatial MRI Encoder (`ResNet34MRIEncoder`):** ResNet-34 tiền huấn luyện ImageNet đọc đủ **4 chuỗi MRI** (`FLAIR, T1ce, T1, T2`), cải biến lớp `Stem` thành `Conv 3×3 (stride=1)` giữ nguyên độ phân giải `128×128`, chiếu `1×1` `(64, 64, 128, 256, 512) → (16, 32, 64, 128, 256)`.
-- **Nhánh 2 — Topology Encoder (`TDATopologyEncoder`):** Xử lý riêng **4 ảnh bền vững PI** (`FLAIR-H₀/H₁, T1ce-H₀/H₁`) trên lưới gốc `32×32` kèm **2 kênh tọa độ chuẩn hóa CoordConv** `(Birth, Persistence)` + `AdaptiveAvgPool2d(4×4)` + `MLP` → **Topology Vector 64 chiều**.
-- **Hợp nhất đa tầng (`Multi-Scale Zero-Init Residual FiLM`):** Điều chế $\tilde{F} = (1 + \gamma)\odot F + \beta$ (khởi tạo $\gamma=0, \beta=0$) tại 3 tầng `Bottleneck (256)`, `Decoder-128`, `Decoder-64` trên nhánh giải mã dùng **GroupNorm** (`22.437.620` tham số, trong đó nhánh `TDA + FiLM` chỉ `222.080` tham số ≈ `0,99%`).
-- **Hàm mất mát Region Loss:** `0,30 CCE + 0,50 Region Soft Dice + 0,20 Region BCE` trực tiếp trên 3 vùng lồng nhau BraTS với trọng số **`0,20 WT + 0,45 TC + 0,35 ET`**.
-- **Bảo toàn bất biến tô pô:** Tăng cường không gian/cường độ khi huấn luyện và **8× Dihedral TTA** khi suy luận chỉ tác động trên 4 kênh MRI (và nhãn), giữ nguyên 100% 4 kênh TDA.
-
----
+![Kiến trúc Dual-Branch ResNet-34 + CoordConv TDA-FiLM](experiments/07_dual_branch_resnet34_4mri_film_v2/figures/fig_v2_dual_branch_tda_film_architecture.png)
 
 ## Tiến độ Validation mới nhất của V2 (đến Epoch 40/60)
 
@@ -30,7 +59,7 @@ Kho lưu trữ tổng hợp toàn bộ **notebook huấn luyện (đã làm sạ
 | **Best ET Global** | Ep 23 | 92.60% | 88.77% | **87.27%** | 73.47% |
 | **Best ET/ca** | Ep 14 | 92.42% | 88.59% | 86.93% | **76.71%** |
 
-![So sánh Validation Dice các phiên bản](results/figures/val_comparison_all_versions_latest.png)
+![So sánh Validation Dice các phiên bản](comparison/figures/val_comparison_all_versions_latest.png)
 
 ---
 
@@ -55,35 +84,8 @@ Kho lưu trữ tổng hợp toàn bộ **notebook huấn luyện (đã làm sạ
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21 | 8 | 22.44M | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23 | 8 | 22.44M | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
 
-> Số liệu chi tiết từng bệnh nhân (`.csv`) và tổng hợp (`.json`) được lưu đầy đủ trong [`results/evaluation_155slices/`](results/evaluation_155slices/).
+> Chi tiết tổng hợp nằm tại [`comparison/comparison_155slices_summary.json`](comparison/comparison_155slices_summary.json) và từng file CSV theo bệnh nhân nằm trong thư mục `eval/` của từng phiên bản.
 
----
+## Bảo mật khóa Google Drive
 
-## Cấu trúc thư mục
-
-```text
-PBL6-TDA-SegUNet-Models/
-├── README.md                                        # Tài liệu tổng hợp & bảng so sánh kết quả
-├── DRIVE_LINKS.md                                   # Link Google Drive tải trọng số .pt & dataset
-├── requirements.txt                                 # Thư viện Python cho tiền xử lý & TDA
-├── notebooks/                                       # 6 notebook huấn luyện (ĐÃ GỠ SẠCH SERVICE ACCOUNT KEY)
-│   ├── CCE_DICE_LOSS.ipynb                          # Baseline U-Net 2D (2 kênh MRI, CCE + Soft Dice)
-│   ├── TDA_CCE_LOSS.ipynb                           # TDA-SegUNet gốc (6 kênh, CCE thuần)
-│   ├── TDA_CCE_DICE_LOSS_no_key.ipynb               # TDA-SegUNet gốc (6 kênh, CCE + Soft Dice, bản sạch không key)
-│   ├── TDA_SegUNet_ResNet34_ET.ipynb                # ResNet-34 6 kênh (Fix-TDA augmentation)
-│   ├── TDA_SegUNet_ResNet34_4MRI_ET.ipynb           # ResNet-34 8 kênh (4 MRI + 4 PI ghép sớm)
-│   └── TDA_SegUNet_ResNet34_4MRI_FiLM_V2.ipynb      # Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2)
-├── src/
-│   ├── tda_seg_unet/                                # Mô-đun tiền xử lý Z-score, CCA, GUDHI PI, dataset & U-Net
-│   ├── create_demo2.py                              # Script tạo tập 70 lát/ca + cache TDA đa luồng
-│   └── visualize_test_slice.py                      # Trực quan hóa lát cắt kiểm thử
-└── results/
-    ├── histories/                                   # history.json của tất cả 7 phiên bản huấn luyện
-    ├── evaluation_155slices/                        # Đánh giá chuẩn 36 ca × 155 lát (JSON + CSV từng ca)
-    ├── evaluation_test_patch/                       # Đánh giá test patch 70 lát/ca & benchmark_results.json
-    └── figures/                                     # Biểu đồ đường học, ma trận nhầm lẫn, trực quan ca bệnh
-```
-
-## Bảo mật khóa đồng bộ Google Drive
-
-Toàn bộ các notebook trong `notebooks/` đã được gỡ bỏ hoàn toàn khóa Google Service Account (`GDRIVE_SERVICE_ACCOUNT_INFO = ""`). Nếu muốn bật đồng bộ checkpoint tự động lên Google Drive trên Kaggle, hãy tạo Secret mang tên **`GDRIVE_SERVICE_ACCOUNT`** trong `Kaggle Add-ons -> Secrets` thay vì ghi trực tiếp vào mã nguồn.
+Toàn bộ các notebook trong `experiments/` đã được gỡ sạch hoàn toàn khóa Google Service Account (`GDRIVE_SERVICE_ACCOUNT_INFO = ""`). Để bật đồng bộ Google Drive khi chạy trên Kaggle, hãy tạo Secret mang tên **`GDRIVE_SERVICE_ACCOUNT`** trong `Kaggle Add-ons -> Secrets`.
