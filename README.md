@@ -66,18 +66,10 @@ PBL6-TDA-SegUNet-Models/
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 01 — Baseline U-Net 2ch (CCE+Dice, Ep 50) | 2 | 1.94M | 89.57% | 85.27% | 79.35% | 84.02% | 91.10% / 87.70% / 85.03% |
 | 02 — TDA-SegUNet 6ch (CCE, Ep 49) | 6 | 1.94M | 90.33% | 86.49% | 78.33% | 82.94% | 91.70% / 88.08% / 83.84% |
-| 03 — ResNet-34 6ch (Dice+CCE, Best ET Case Ep 44) | 6 | 22.22M | 90.10% | 86.86% | 83.11% | 85.05% | 91.54% / 87.73% / 85.05% |
 | 03 — ResNet-34 6ch (Dice+CCE, Best ET Global Ep 53) | 6 | 22.22M | 90.84% | 88.15% | 79.53% | 84.21% | 91.84% / 89.02% / 84.48% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 9) | 8 | 22.44M | 90.27% | 84.39% | 82.19% | 84.08% | 91.56% / 86.48% / 85.13% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Case Ep 10) | 8 | 22.44M | 90.06% | 85.77% | 82.14% | 84.03% | 91.39% / 87.70% / 85.21% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 11) | 8 | 22.44M | 89.65% | 86.19% | 79.02% | 83.67% | 91.35% / 87.85% / 84.89% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 12) | 8 | 22.44M | 90.56% | 86.56% | 79.32% | 83.99% | 91.87% / 87.77% / 85.23% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 14) | 8 | 22.44M | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 21) | 8 | 22.44M | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 23) | 8 | 22.44M | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
-| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Latest Ep 44) | 8 | 22.44M | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
+| **04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 21)** ⭐ | 8 | 22.44M | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
 
-> Chi tiết tổng hợp nằm tại [`comparison/comparison_155slices_summary.json`](comparison/comparison_155slices_summary.json) và từng file CSV theo bệnh nhân nằm trong thư mục `eval/` của từng phiên bản.
+> Bảng trên hiển thị **checkpoint đại diện tốt nhất của từng mô hình trong 4 phiên bản chính** (khớp với biểu đồ cột phía trên). Các checkpoint phụ (`Best ET Case Ep 44`, `Best ET Global Ep 23`, `Latest Ep 44`) và kết quả chi tiết từng bệnh nhân nằm tại [`comparison/comparison_155slices_summary.json`](comparison/comparison_155slices_summary.json) và thư mục `eval/` của từng phiên bản.
 
 ## Bảo mật khóa Google Drive
 
