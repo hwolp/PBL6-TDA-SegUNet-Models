@@ -5,7 +5,7 @@
 - **Notebook:** `CCE_DICE_LOSS.ipynb` *(đã gỡ sạch Google Service Account key)*.
 
 ## Liên kết Google Drive (Trọng số `.pt`)
-- Thư mục Drive chung U-Net: [outputs/U-Net](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW)
+- Thư mục Drive U-Net: [outputs/U-Net](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW)
 
 ## Kết quả trên tập Kiểm thử Toàn khối (36 ca × 155 lát = 5.580 lát)
 

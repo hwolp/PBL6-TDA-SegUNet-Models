@@ -1,6 +1,6 @@
 # PBL6 — TDA-SegUNet: Phân đoạn U não Đa vùng trên ảnh MRI BraTS 2020
 
-Kho lưu trữ tổ chức theo **từng phiên bản thực nghiệm (`experiments/01` → `07`)**, gom gọn notebook huấn luyện *(đã gỡ sạch hoàn toàn khóa bí mật)*, lịch sử huấn luyện (`history.json`), kết quả kiểm thử độc lập 155 lát & 70 lát, biểu đồ so sánh và liên kết Google Drive tới trọng số `.pt` cùng bộ dữ liệu đã tiền xử lý.
+Kho lưu trữ gom gọn **4 phiên bản thực nghiệm chính (`experiments/01` → `04`)**, gồm notebook huấn luyện *(đã gỡ sạch hoàn toàn khóa bí mật)*, lịch sử huấn luyện (`history.json`), kết quả kiểm thử độc lập 155 lát & 70 lát, biểu đồ so sánh và liên kết Google Drive tới trọng số `.pt` cùng bộ dữ liệu đã tiền xử lý.
 
 > **Nhóm thực hiện:** Nhóm 23.10 — Khoa Công nghệ Thông tin, Trường Đại học Bách khoa – Đại học Đà Nẵng (PBL6).  
 > **Repository hệ thống Web (FastAPI + React + AI Worker):** [hwolp/Brain-Tumor-Segmentation](https://github.com/hwolp/Brain-Tumor-Segmentation)  
@@ -8,48 +8,43 @@ Kho lưu trữ tổ chức theo **từng phiên bản thực nghiệm (`experime
 
 ---
 
-## Cấu trúc thư mục theo từng phiên bản
+## Cấu trúc thư mục (4 phiên bản chính)
 
 ```text
 PBL6-TDA-SegUNet-Models/
-├── README.md                                            # Tổng quan & bảng so sánh mọi phiên bản
+├── README.md                                            # Tổng quan & bảng so sánh 4 phiên bản
 ├── DRIVE_LINKS.md                                       # Link Google Drive tải trọng số .pt & dataset
 ├── requirements.txt                                     # Thư viện Python tiền xử lý & TDA
 ├── src/                                                 # Mã nguồn dùng chung (Z-score, CCA, GUDHI TDA, tạo tập 70 lát)
 │   ├── tda_seg_unet/                                    # preprocess.py, tda.py, dataset.py, model.py
 │   ├── create_demo2.py
 │   └── visualize_test_slice.py
-├── experiments/                                         # Mỗi phiên bản mô hình nằm gọn trong 1 thư mục con
-│   ├── 01_baseline_unet_2ch_cce_dice/                   # U-Net 2D nền (2 kênh MRI) — notebook sạch, history, eval CSV
-│   ├── 02_tda_segunet_6ch_cce/                          # TDA-SegUNet gốc 6ch (CCE thuần) — notebook sạch, history, eval CSV
-│   ├── 03_tda_segunet_6ch_cce_dice/                     # TDA-SegUNet gốc 6ch (CCE+Dice 220ep) — TDA_CCE_DICE_LOSS_no_key.ipynb
-│   ├── 04_resnet34_6ch_bat2_60ep/                       # ResNet-34 6ch (Batch=2, 60ep) — history, eval CSV
-│   ├── 05_resnet34_6ch_fix_tda_50ep/                    # ResNet-34 6ch Fix-TDA — notebook, history, eval CSV
-│   ├── 06_resnet34_8ch_4mri_concat_50ep/                # ResNet-34 8ch 4-MRI Concat — notebook, history, eval CSV
-│   └── 07_dual_branch_resnet34_4mri_film_v2/            # ⭐ Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2)
-└── comparison/                                          # Tổng hợp & biểu đồ so sánh chéo tất cả phiên bản
+├── experiments/                                         # 4 phiên bản mô hình chính
+│   ├── 01_baseline_unet_2ch_cce_dice/                   # U-Net 2D nền (2 kênh MRI, CCE+Dice)
+│   ├── 02_tda_segunet_6ch_cce/                          # TDA-SegUNet gốc (6 kênh ghép sớm, CCE thuần)
+│   ├── 03_resnet34_6ch_bat2_60ep/                       # ResNet-34 6 kênh ghép sớm (Batch=2, 60 epoch)
+│   └── 04_dual_branch_resnet34_4mri_film_v2/            # ⭐ Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2)
+└── comparison/                                          # Tổng hợp & biểu đồ so sánh chéo 4 phiên bản
     ├── comparison_155slices_summary.json
-    ├── benchmark_results.json
     └── figures/
+        ├── val_comparison_4_versions.png
+        └── test_155slices_comparison_4_versions.png
 ```
 
 | # | Thư mục phiên bản | Kiến trúc & Đầu vào | Trọng số (Google Drive) |
 |---|---|---|---|
 | 01 | [`01_baseline_unet_2ch_cce_dice`](experiments/01_baseline_unet_2ch_cce_dice/) | U-Net 2D (`2` MRI, CCE+Dice, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
-| 02 | [`02_tda_segunet_6ch_cce`](experiments/02_tda_segunet_6ch_cce/) | TDA-SegUNet (`2` MRI + `4` PI, CCE, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
-| 03 | [`03_tda_segunet_6ch_cce_dice`](experiments/03_tda_segunet_6ch_cce_dice/) | TDA-SegUNet (`2` MRI + `4` PI, CCE+Dice, 220ep) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
-| 04 | [`04_resnet34_6ch_bat2_60ep`](experiments/04_resnet34_6ch_bat2_60ep/) | ResNet-34 (`6` kênh, Batch=2, 60ep, `22,22M`) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
-| 05 | [`05_resnet34_6ch_fix_tda_50ep`](experiments/05_resnet34_6ch_fix_tda_50ep/) | ResNet-34 (`6` kênh, Fix-TDA Aug, 50ep) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
-| 06 | [`06_resnet34_8ch_4mri_concat_50ep`](experiments/06_resnet34_8ch_4mri_concat_50ep/) | ResNet-34 (`4` MRI + `4` PI ghép sớm, 50ep) | [Drive](https://drive.google.com/drive/folders/1Rn3gozfbZDi7WzpBs5k1xtX_8fxxbZla) |
-| 07 | [`07_dual_branch_resnet34_4mri_film_v2`](experiments/07_dual_branch_resnet34_4mri_film_v2/) ⭐ | **Dual-Branch ResNet-34 (`4` MRI) + CoordConv TDA-FiLM (`22,44M`)** | [Drive](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5) |
+| 02 | [`02_tda_segunet_6ch_cce`](experiments/02_tda_segunet_6ch_cce/) | TDA-SegUNet gốc (`2` MRI + `4` PI, CCE thuần, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
+| 03 | [`03_resnet34_6ch_bat2_60ep`](experiments/03_resnet34_6ch_bat2_60ep/) | ResNet-34 (`2` MRI + `4` PI ghép sớm, Batch=2, 60 ep, `22,22M`) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
+| 04 | [`04_dual_branch_resnet34_4mri_film_v2`](experiments/04_dual_branch_resnet34_4mri_film_v2/) ⭐ | **Dual-Branch ResNet-34 (`4` MRI) + CoordConv TDA-FiLM (`22,44M`)** | [Drive](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5) |
 
 ---
 
-## Kiến trúc chính mới nhất (V2): Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM
+## Kiến trúc chính (V2): Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM
 
-![Kiến trúc Dual-Branch ResNet-34 + CoordConv TDA-FiLM](experiments/07_dual_branch_resnet34_4mri_film_v2/figures/fig_v2_dual_branch_tda_film_architecture.png)
+![Kiến trúc Dual-Branch ResNet-34 + CoordConv TDA-FiLM](experiments/04_dual_branch_resnet34_4mri_film_v2/figures/fig_v2_dual_branch_tda_film_architecture.png)
 
-## Tiến độ Validation mới nhất của V2 (đến Epoch 50/60)
+## Kết quả Validation của V2 (hoàn tất 60/60 epoch)
 
 | Tiêu chí Validation (74 ca, 4.585 lát) | Epoch | WT Global | TC Global | ET Global | ET/ca |
 |---|---:|---:|---:|---:|---:|
@@ -59,23 +54,20 @@ PBL6-TDA-SegUNet-Models/
 | **Best ET Global** | Ep 23 | 92.60% | 88.77% | **87.27%** | 73.47% |
 | **Best ET/ca** | Ep 14 | 92.42% | 88.59% | 86.93% | **76.71%** |
 
-![So sánh Validation Dice các phiên bản](comparison/figures/val_comparison_all_versions_latest.png)
+![So sánh Validation Dice 4 phiên bản](comparison/figures/val_comparison_4_versions.png)
 
 ---
 
 ## So sánh kết quả trên tập Kiểm thử độc lập Toàn khối (36 ca × 155 lát = 5.580 lát)
 
+![So sánh Test 155 lát 4 phiên bản](comparison/figures/test_155slices_comparison_4_versions.png)
+
 | Mô hình / Checkpoint | Kênh | Tham số | WT (36 ca) | TC (36 ca) | ET (36 ca) | ET (34 ca có ET) | Micro 3D (WT / TC / ET) |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | Baseline SegUNet (2 kênh MRI, CCE+Dice, Best Ep 50 / 50 Ep) | 2 | 1.94M | 89.57% | 85.27% | 79.35% | 84.02% | 91.10% / 87.70% / 85.03% |
 | TDA-SegUNet UNet gốc (6 kênh, CCE thuần, Best Ep 49 / 50 Ep) | 6 | 1.94M | 90.33% | 86.49% | 78.33% | 82.94% | 91.70% / 88.08% / 83.84% |
-| TDA-SegUNet UNet gốc (6 kênh, CCE+Dice, Best Ep 136 / 220 Ep) | 6 | 1.94M | 90.59% | 86.38% | 79.10% | 83.76% | 91.82% / 87.26% / 84.72% |
 | TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Case Ep 44) | 6 | 22.22M | 90.10% | 86.86% | 83.11% | 85.05% | 91.54% / 87.73% / 85.05% |
 | TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Global Ep 53) | 6 | 22.22M | 90.84% | 88.15% | 79.53% | 84.21% | 91.84% / 89.02% / 84.48% |
-| ResNet-34 6ch Fix-TDA (50 Ep, Best ET Case) Ep 45 | 6 | 22.22M | 90.80% | 85.91% | 79.03% | 83.68% | 91.66% / 87.89% / 85.72% |
-| ResNet-34 6ch Fix-TDA (50 Ep, Best ET Global) Ep 49 | 6 | 22.22M | 89.83% | 86.60% | 79.67% | 84.36% | 91.51% / 87.78% / 85.49% |
-| TDA-SegUNet + ResNet34 8ch 4-MRI (50 Ep, Best ET Global) Ep 32 | 8 | 22.22M | 90.25% | 85.57% | 79.13% | 83.78% | 91.49% / 86.14% / 84.54% |
-| TDA-SegUNet + ResNet34 8ch 4-MRI (50 Ep, Best ET Case) Ep 50 | 8 | 22.22M | 90.43% | 85.95% | 79.53% | 84.21% | 91.83% / 87.67% / 85.05% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 9 | 8 | 22.44M | 90.27% | 84.39% | 82.19% | 84.08% | 91.56% / 86.48% / 85.13% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Case) Ep 10 | 8 | 22.44M | 90.06% | 85.77% | 82.14% | 84.03% | 91.39% / 87.70% / 85.21% |
 | V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 11 | 8 | 22.44M | 89.65% | 86.19% | 79.02% | 83.67% | 91.35% / 87.85% / 84.89% |

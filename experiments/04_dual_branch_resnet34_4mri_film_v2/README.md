@@ -1,4 +1,4 @@
-# 07 — Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2 ⭐)
+# 04 — Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2 ⭐)
 
 ![Kiến trúc Dual-Branch ResNet-34 + CoordConv TDA-FiLM](figures/fig_v2_dual_branch_tda_film_architecture.png)
 
@@ -8,7 +8,7 @@
   - **Multi-Scale Zero-Init Residual FiLM (`58.240` params):** Điều chế `Bottleneck (256)`, `Decoder-128`, `Decoder-64` trên nhánh giải mã **GroupNorm** (`762.868` params).
 - **Hàm mất mát:** `0,30 CCE + 0,50 Region Soft Dice + 0,20 Region BCE` với trọng số vùng `0,20 WT + 0,45 TC + 0,35 ET`.
 - **Tối ưu & suy luận:** `AdamW` phân tầng (`1e-4 / 3e-4`), Warmup 3 ep + CosineAnnealingLR (60 ep), tăng cường không gian + cường độ chỉ trên 4 MRI (giữ 100% TDA), tích hợp `8× Dihedral TTA`.
-- **Tiến độ `history.json` hiện có:** **Epoch 50/60**.
+- **Tiến độ `history.json`:** **Hoàn tất 60/60 epoch**.
 
 ## Liên kết Google Drive (Trọng số `.pt`)
 - Thư mục Drive: [outputs/resnet34_film_v2](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5)
