@@ -2,7 +2,7 @@
   "evaluation_mode": "Full 3D Volume (155 axial slices x 36 test patients = 5,580 slices)",
   "models": {
     "baseline_2ch_cce_dice_ep50": {
-      "label": "Baseline SegUNet (2 kênh MRI, CCE+Dice, Best Ep 50 / 50 Ep)",
+      "label": "01 — Baseline U-Net 2ch (CCE+Dice, Ep 50)",
       "arch": "unet",
       "in_channels": 2,
       "params": 1942484,
@@ -150,7 +150,7 @@
       }
     },
     "tda_6ch_cce_ep49": {
-      "label": "TDA-SegUNet UNet gốc (6 kênh, CCE thuần, Best Ep 49 / 50 Ep)",
+      "label": "02 — TDA-SegUNet 6ch (CCE, Ep 49)",
       "arch": "unet",
       "in_channels": 6,
       "params": 1943060,
@@ -298,7 +298,7 @@
       }
     },
     "resnet34_bat2_60_best_et_case_ep44": {
-      "label": "TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Case Ep 44)",
+      "label": "03 — ResNet-34 6ch (Dice+CCE, Best ET Case Ep 44)",
       "arch": "resnet34",
       "in_channels": 6,
       "params": 22216692,
@@ -446,7 +446,7 @@
       }
     },
     "resnet34_bat2_60_best_et_global_ep53": {
-      "label": "TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Global Ep 53)",
+      "label": "03 — ResNet-34 6ch (Dice+CCE, Best ET Global Ep 53)",
       "arch": "resnet34",
       "in_channels": 6,
       "params": 22216692,
@@ -594,7 +594,7 @@
       }
     },
     "v2_4mri_film_best_et_global_ep9": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 9",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 9)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -742,7 +742,7 @@
       }
     },
     "v2_4mri_film_best_et_case_ep10": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Case) Ep 10",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Case Ep 10)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -890,7 +890,7 @@
       }
     },
     "v2_4mri_film_best_tc_et_ep11": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 11",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 11)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -1038,7 +1038,7 @@
       }
     },
     "v2_4mri_film_best_tc_et_ep12": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 12",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 12)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -1186,7 +1186,7 @@
       }
     },
     "v2_4mri_film_best_et_global_ep14": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 14",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 14)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -1334,7 +1334,7 @@
       }
     },
     "v2_4mri_film_best_tc_et_ep21": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 21)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -1482,7 +1482,7 @@
       }
     },
     "v2_4mri_film_best_et_global_ep23": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 23)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,
@@ -1630,7 +1630,7 @@
       }
     },
     "v2_4mri_film_last_ep44": {
-      "label": "V2 Dual-Branch TDA-FiLM 4-MRI (Latest) Ep 44",
+      "label": "04 — Dual-Branch TDA-FiLM V2 (4 MRI, Latest Ep 44)",
       "arch": "v2_film",
       "in_channels": 8,
       "params": 22437620,

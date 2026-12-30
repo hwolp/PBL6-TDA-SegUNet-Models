@@ -19,11 +19,11 @@ PBL6-TDA-SegUNet-Models/
 │   ├── tda_seg_unet/                                    # preprocess.py, tda.py, dataset.py, model.py
 │   ├── create_demo2.py
 │   └── visualize_test_slice.py
-├── experiments/                                         # 4 phiên bản mô hình chính
-│   ├── 01_baseline_unet_2ch_cce_dice/                   # U-Net 2D nền (2 kênh MRI, CCE+Dice)
-│   ├── 02_tda_segunet_6ch_cce/                          # TDA-SegUNet gốc (6 kênh ghép sớm, CCE thuần)
-│   ├── 03_resnet34_6ch_bat2_60ep/                       # ResNet-34 6 kênh ghép sớm (Batch=2, 60 epoch)
-│   └── 04_dual_branch_resnet34_4mri_film_v2/            # ⭐ Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2)
+├── experiments/                                         # 4 phiên bản mô hình theo luồng phát triển (01 -> 04)
+│   ├── 01_baseline_unet_2ch_cce_dice/                   # 01 — Baseline U-Net 2ch (CCE + Dice)
+│   ├── 02_tda_segunet_6ch_cce/                          # 02 — TDA-SegUNet 6ch (CCE — bài báo gốc)
+│   ├── 03_resnet34_6ch_dice_cce/                        # 03 — ResNet-34 6ch (Dice + CCE)
+│   └── 04_dual_branch_resnet34_4mri_film_v2/            # 04 — Dual-Branch ResNet-34 (4 MRI) + CoordConv TDA-FiLM (V2) ⭐
 └── comparison/                                          # Tổng hợp & biểu đồ so sánh chéo 4 phiên bản
     ├── comparison_155slices_summary.json
     └── figures/
@@ -31,12 +31,12 @@ PBL6-TDA-SegUNet-Models/
         └── test_155slices_comparison_4_versions.png
 ```
 
-| # | Thư mục phiên bản | Kiến trúc & Đầu vào | Trọng số (Google Drive) |
+| # | Thư mục phiên bản | Kiến trúc, Đầu vào & Hàm mất mát | Trọng số (Google Drive) |
 |---|---|---|---|
-| 01 | [`01_baseline_unet_2ch_cce_dice`](experiments/01_baseline_unet_2ch_cce_dice/) | U-Net 2D (`2` MRI, CCE+Dice, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
-| 02 | [`02_tda_segunet_6ch_cce`](experiments/02_tda_segunet_6ch_cce/) | TDA-SegUNet gốc (`2` MRI + `4` PI, CCE thuần, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
-| 03 | [`03_resnet34_6ch_bat2_60ep`](experiments/03_resnet34_6ch_bat2_60ep/) | ResNet-34 (`2` MRI + `4` PI ghép sớm, Batch=2, 60 ep, `22,22M`) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
-| 04 | [`04_dual_branch_resnet34_4mri_film_v2`](experiments/04_dual_branch_resnet34_4mri_film_v2/) ⭐ | **Dual-Branch ResNet-34 (`4` MRI) + CoordConv TDA-FiLM (`22,44M`)** | [Drive](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5) |
+| 01 | [`01_baseline_unet_2ch_cce_dice`](experiments/01_baseline_unet_2ch_cce_dice/) | Baseline U-Net 2D (`2` MRI, `CCE + Dice`, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
+| 02 | [`02_tda_segunet_6ch_cce`](experiments/02_tda_segunet_6ch_cce/) | TDA-SegUNet 6 kênh (`2` MRI + `4` PI, `CCE`, `1,94M`) | [Drive](https://drive.google.com/drive/folders/15Hx6_D-yReUuqT414aAmMl7Sos_z52mW) |
+| 03 | [`03_resnet34_6ch_dice_cce`](experiments/03_resnet34_6ch_dice_cce/) | ResNet-34 6 kênh (`2` MRI + `4` PI, `Dice + CCE`, `22,22M`) | [Drive](https://drive.google.com/drive/folders/1wrLws23-I2tCt7QhhnhpcZrfJ1EyycQQ) |
+| 04 | [`04_dual_branch_resnet34_4mri_film_v2`](experiments/04_dual_branch_resnet34_4mri_film_v2/) ⭐ | **Dual-Branch ResNet-34 (`4` MRI) + CoordConv TDA-FiLM (`Region Loss`, `22,44M`)** | [Drive](https://drive.google.com/drive/folders/1ctsobiA9fv4LrGYPnU0LU4ygRZbPWTk5) |
 
 ---
 
@@ -64,18 +64,18 @@ PBL6-TDA-SegUNet-Models/
 
 | Mô hình / Checkpoint | Kênh | Tham số | WT (36 ca) | TC (36 ca) | ET (36 ca) | ET (34 ca có ET) | Micro 3D (WT / TC / ET) |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Baseline SegUNet (2 kênh MRI, CCE+Dice, Best Ep 50 / 50 Ep) | 2 | 1.94M | 89.57% | 85.27% | 79.35% | 84.02% | 91.10% / 87.70% / 85.03% |
-| TDA-SegUNet UNet gốc (6 kênh, CCE thuần, Best Ep 49 / 50 Ep) | 6 | 1.94M | 90.33% | 86.49% | 78.33% | 82.94% | 91.70% / 88.08% / 83.84% |
-| TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Case Ep 44) | 6 | 22.22M | 90.10% | 86.86% | 83.11% | 85.05% | 91.54% / 87.73% / 85.05% |
-| TDA-SegUNet + ResNet34 (Bat=2, 60 Ep, Best ET Global Ep 53) | 6 | 22.22M | 90.84% | 88.15% | 79.53% | 84.21% | 91.84% / 89.02% / 84.48% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 9 | 8 | 22.44M | 90.27% | 84.39% | 82.19% | 84.08% | 91.56% / 86.48% / 85.13% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Case) Ep 10 | 8 | 22.44M | 90.06% | 85.77% | 82.14% | 84.03% | 91.39% / 87.70% / 85.21% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 11 | 8 | 22.44M | 89.65% | 86.19% | 79.02% | 83.67% | 91.35% / 87.85% / 84.89% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 12 | 8 | 22.44M | 90.56% | 86.56% | 79.32% | 83.99% | 91.87% / 87.77% / 85.23% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 14 | 8 | 22.44M | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21 | 8 | 22.44M | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23 | 8 | 22.44M | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Latest) Ep 44 | 8 | 22.44M | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
+| 01 — Baseline U-Net 2ch (CCE+Dice, Ep 50) | 2 | 1.94M | 89.57% | 85.27% | 79.35% | 84.02% | 91.10% / 87.70% / 85.03% |
+| 02 — TDA-SegUNet 6ch (CCE, Ep 49) | 6 | 1.94M | 90.33% | 86.49% | 78.33% | 82.94% | 91.70% / 88.08% / 83.84% |
+| 03 — ResNet-34 6ch (Dice+CCE, Best ET Case Ep 44) | 6 | 22.22M | 90.10% | 86.86% | 83.11% | 85.05% | 91.54% / 87.73% / 85.05% |
+| 03 — ResNet-34 6ch (Dice+CCE, Best ET Global Ep 53) | 6 | 22.22M | 90.84% | 88.15% | 79.53% | 84.21% | 91.84% / 89.02% / 84.48% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 9) | 8 | 22.44M | 90.27% | 84.39% | 82.19% | 84.08% | 91.56% / 86.48% / 85.13% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Case Ep 10) | 8 | 22.44M | 90.06% | 85.77% | 82.14% | 84.03% | 91.39% / 87.70% / 85.21% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 11) | 8 | 22.44M | 89.65% | 86.19% | 79.02% | 83.67% | 91.35% / 87.85% / 84.89% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 12) | 8 | 22.44M | 90.56% | 86.56% | 79.32% | 83.99% | 91.87% / 87.77% / 85.23% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 14) | 8 | 22.44M | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 21) | 8 | 22.44M | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 23) | 8 | 22.44M | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Latest Ep 44) | 8 | 22.44M | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
 
 > Chi tiết tổng hợp nằm tại [`comparison/comparison_155slices_summary.json`](comparison/comparison_155slices_summary.json) và từng file CSV theo bệnh nhân nằm trong thư mục `eval/` của từng phiên bản.
 

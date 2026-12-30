@@ -11,4 +11,4 @@
 
 | Checkpoint | WT (36 ca) | TC (36 ca) | ET (36 ca) | ET (34 ca có ET) | Micro 3D (WT / TC / ET) |
 |---|---:|---:|---:|---:|---:|
-| Baseline SegUNet (2 kênh MRI, CCE+Dice, Best Ep 50 / 50 Ep) | 89.57% | 85.27% | 79.35% | 84.02% | 91.10% / 87.70% / 85.03% |
+| 01 — Baseline U-Net 2ch (CCE+Dice, Ep 50) | 89.57% | 85.27% | 79.35% | 84.02% | 91.10% / 87.70% / 85.03% |

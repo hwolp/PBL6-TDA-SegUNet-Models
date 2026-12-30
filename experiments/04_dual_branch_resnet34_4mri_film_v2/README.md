@@ -18,11 +18,11 @@
 
 | Checkpoint | WT (36 ca) | TC (36 ca) | ET (36 ca) | ET (34 ca có ET) | Micro 3D (WT / TC / ET) |
 |---|---:|---:|---:|---:|---:|
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 9 | 90.27% | 84.39% | 82.19% | 84.08% | 91.56% / 86.48% / 85.13% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Case) Ep 10 | 90.06% | 85.77% | 82.14% | 84.03% | 91.39% / 87.70% / 85.21% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 11 | 89.65% | 86.19% | 79.02% | 83.67% | 91.35% / 87.85% / 84.89% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 12 | 90.56% | 86.56% | 79.32% | 83.99% | 91.87% / 87.77% / 85.23% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 14 | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best TC+ET) Ep 21 | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Best ET Global) Ep 23 | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
-| V2 Dual-Branch TDA-FiLM 4-MRI (Latest) Ep 44 | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 9) | 90.27% | 84.39% | 82.19% | 84.08% | 91.56% / 86.48% / 85.13% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Case Ep 10) | 90.06% | 85.77% | 82.14% | 84.03% | 91.39% / 87.70% / 85.21% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 11) | 89.65% | 86.19% | 79.02% | 83.67% | 91.35% / 87.85% / 84.89% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 12) | 90.56% | 86.56% | 79.32% | 83.99% | 91.87% / 87.77% / 85.23% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 14) | 90.12% | 85.47% | 79.47% | 84.14% | 91.44% / 88.23% / 85.61% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best TC+ET Ep 21) | 90.88% | 86.18% | 82.97% | 84.91% | 91.72% / 87.50% / 85.42% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Best ET Global Ep 23) | 90.56% | 86.75% | 82.36% | 84.26% | 91.66% / 88.88% / 85.43% |
+| 04 — Dual-Branch TDA-FiLM V2 (4 MRI, Latest Ep 44) | 90.93% | 85.60% | 82.42% | 84.33% | 92.02% / 88.09% / 85.60% |
